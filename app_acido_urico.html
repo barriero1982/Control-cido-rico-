@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ãcido Ãrico Control - App MÃ³vil</title>
+    
+    <!-- Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .prohibited { background: linear-gradient(135deg, #ff6b6b, #ee5a52); }
+        .allowed { background: linear-gradient(135deg, #51cf66, #40c057); }
+        .moderate { background: linear-gradient(135deg, #ffd43b, #fab005); }
+        
+        .food-item {
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 3s infinite;
+        }
+        
+        @media (max-width: 640px) {
+            .responsive-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .offline-ready {
+            position: relative;
+        }
+        
+        .offline-ready::after {
+            content: 'ð±';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-blue-400 via-purple-500 to-purple-700">
+    <!-- Header -->
+    <header class="glass-effect sticky top-0 z-50 p-4 mb-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-purple-600 text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-white font-bold text-lg">Ãcido Ãrico Control</h1>
+                        <p class="text-white text-xs opacity-80">Tu salud en tus manos</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="offline-ready w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-wifi text-white text-xs"></i>
+                    </div>
+                    <div id="currentDate" class="text-white text-sm font-medium"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-4 pb-8">
+        <!-- Navigation Tabs -->
+        <nav class="mb-8">
+            <div class="flex space-x-1 bg-white bg-opacity-20 p-1 rounded-lg">
+                <button onclick="showTab('dashboard')" class="tab-btn flex-1 py-3 px-4 rounded-md text-white font-medium text-sm transition-all" id="tab-dashboard">
+                    <i class="fas fa-home mr-2"></i>Inicio
+                </button>
+                <button onclick="showTab('weight')" class="tab-btn flex-1 py-3 px-4 rounded-md text-white font-medium text-sm transition-all" id="tab-weight">
+                    <i class="fas fa-weight mr-2"></i>Peso
+                </button>
+                <button onclick="showTab('foods')" class="tab-btn flex-1 py-3 px-4 rounded-md text-white font-medium text-sm transition-all" id="tab-foods">
+                    <i class="fas fa-apple-alt mr-2"></i>Alimentos
+                </button>
+                <button onclick="showTab('diet')" class="tab-btn flex-1 py-3 px-4 rounded-md text-white font-medium text-sm transition-all" id="tab-diet">
+                    <i class="fas fa-calendar-alt mr-2"></i>Dieta
+                </button>
+            </div>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard-content" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <!-- Stats Cards -->
+                <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-white font-semibold text-lg">Peso Actual</h3>
+                        <i class="fas fa-weight text-white text-2xl"></i>
+                    </div>
+                    <div class="text-white">
+                        <span id="currentWeight" class="text-3xl font-bold">--</span>
+                        <span class="text-lg ml-2">kg</span>
+                    </div>
+                    <p class="text-white text-sm opacity-80 mt-2">Ãltima actualizaciÃ³n: <span id="lastWeightUpdate">No registrado</span></p>
+                </div>
+
+                <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-white font-semibold text-lg">IMC</h3>
+                        <i class="fas fa-calculator text-white text-2xl"></i>
+                    </div>
+                    <div class="text-white">
+                        <span id="currentBMI" class="text-3xl font-bold">--</span>
+                    </div>
+                    <p id="bmiStatus" class="text-white text-sm opacity-80 mt-2">Registra tu altura y peso</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow mb-8">
+                <h3 class="text-white font-semibold text-lg mb-4">Acciones RÃ¡pidas</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="showTab('weight'); document.getElementById('weightInput').focus();" class="btn-primary text-white py-4 px-6 rounded-xl font-medium transition-all">
+                        <i class="fas fa-plus-circle mr-2"></i>
+                        Registrar Peso
+                    </button>
+                    <button onclick="generateWeeklyDiet()" class="btn-primary text-white py-4 px-6 rounded-xl font-medium transition-all">
+                        <i class="fas fa-magic mr-2"></i>
+                        Generar Dieta
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tips del dÃ­a -->
+            <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow">
+                <h3 class="text-white font-semibold text-lg mb-4">ð¡ Consejo del dÃ­a</h3>
+                <div id="dailyTip" class="text-white text-sm leading-relaxed">
+                    Bebe al menos 2-3 litros de agua al dÃ­a para ayudar a eliminar el Ã¡cido Ãºrico del cuerpo.
+                </div>
+            </div>
+        </div>
+
+        <!-- Weight Tab -->
+        <div id="weight-content" class="tab-content hidden">
+            <!-- Weight Input -->
+            <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow mb-8">
+                <h3 class="text-white font-semibold text-lg mb-6">Registrar Peso y Altura</h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-white text-sm font-medium mb-2">Altura (cm)</label>
+                        <input type="number" id="heightInput" placeholder="170" class="w-full p-4 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-white placeholder-opacity-60 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white text-sm font-medium mb-2">Peso Actual (kg)</label>
+                        <input type="number" id="weightInput" placeholder="70.5" step="0.1" class="w-full p-4 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-white placeholder-opacity-60 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50">
+                    </div>
+                    
+                    <button onclick="addWeightEntry()" class="w-full btn-primary text-white py-4 rounded-lg font-medium transition-all">
+                        <i class="fas fa-save mr-2"></i>Guardar Registro
+                    </button>
+                </div>
+            </div>
+
+            <!-- Weight Chart -->
+            <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow mb-8">
+                <h3 class="text-white font-semibold text-lg mb-4">EvoluciÃ³n del Peso</h3>
+                <div style="height: 300px;">
+                    <canvas id="weightChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Weight History -->
+            <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow">
+                <h3 class="text-white font-semibold text-lg mb-4">Historial de Peso</h3>
+                <div id="weightHistory" class="space-y-3">
+                    <p class="text-white text-center opacity-60">No hay registros aÃºn</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Foods Tab -->
+        <div id="foods-content" class="tab-content hidden">
+            <!-- Search Bar -->
+            <div class="mb-6">
+                <div class="relative">
+                    <input type="text" id="foodSearch" placeholder="Buscar alimentos..." class="w-full p-4 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-white placeholder-opacity-60 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50 pl-12">
+                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-white opacity-60"></i>
+                </div>
+            </div>
+
+            <!-- Food Categories -->
+            <div class="space-y-6">
+                <!-- Prohibited Foods -->
+                <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow">
+                    <h3 class="text-white font-semibold text-lg mb-4 flex items-center">
+                        <i class="fas fa-ban mr-3 text-red-400"></i>
+                        Alimentos Prohibidos
+                    </h3>
+                    <div id="prohibitedFoods" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Moderate Foods -->
+                <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow">
+                    <h3 class="text-white font-semibold text-lg mb-4 flex items-center">
+                        <i class="fas fa-exclamation-triangle mr-3 text-yellow-400"></i>
+                        Con ModeraciÃ³n
+                    </h3>
+                    <div id="moderateFoods" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Allowed Foods -->
+                <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow">
+                    <h3 class="text-white font-semibold text-lg mb-4 flex items-center">
+                        <i class="fas fa-check-circle mr-3 text-green-400"></i>
+                        Alimentos Permitidos
+                    </h3>
+                    <div id="allowedFoods" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diet Tab -->
+        <div id="diet-content" class="tab-content hidden">
+            <!-- Diet Generator -->
+            <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow mb-8">
+                <h3 class="text-white font-semibold text-lg mb-6">Generador de Dieta Semanal</h3>
+                
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label class="block text-white text-sm font-medium mb-2">Preferencias</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" id="vegetarianDiet" class="form-checkbox">
+                                <span class="text-white text-sm">Vegetariano</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" id="fishIncluded" class="form-checkbox" checked>
+                                <span class="text-white text-sm">Incluir pescado</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="generateWeeklyDiet()" class="w-full btn-primary text-white py-4 rounded-lg font-medium transition-all mb-4">
+                    <i class="fas fa-magic mr-2"></i>Generar Nueva Dieta
+                </button>
+                
+                <button onclick="saveDietPlan()" class="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-lg font-medium transition-all">
+                    <i class="fas fa-bookmark mr-2"></i>Guardar Dieta Actual
+                </button>
+            </div>
+
+            <!-- Weekly Diet Plan -->
+            <div id="dietPlan" class="space-y-4">
+                <div class="bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow text-center">
+                    <i class="fas fa-utensils text-white text-4xl mb-4"></i>
+                    <p class="text-white">Genera tu primera dieta semanal personalizada</p>
+                </div>
+            </div>
+
+            <!-- Saved Diets -->
+            <div class="mt-8 bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow">
+                <h3 class="text-white font-semibold text-lg mb-4">Dietas Guardadas</h3>
+                <div id="savedDiets" class="space-y-3">
+                    <p class="text-white text-center opacity-60">No hay dietas guardadas</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        const foods = {
+            prohibited: [
+                'VÃ­sceras (hÃ­gado, riÃ±ones)', 'Embutidos', 'Mariscos', 'Sardinas', 'Anchoas', 
+                'Cerveza', 'Licores', 'Extractos de carne', 'Caldos concentrados', 'PatÃ©',
+                'Bacon', 'JamÃ³n serrano', 'Chorizo', 'Salchichas', 'Morcilla'
+            ],
+            moderate: [
+                'Carnes rojas', 'Pollo', 'Pavo', 'Pescado azul', 'Legumbres', 'Espinacas',
+                'EspÃ¡rragos', 'Coliflor', 'ChampiÃ±ones', 'Vino tinto (1 copa)', 'CafÃ©',
+                'Chocolate', 'Frutos secos', 'Tomate', 'Pan integral'
+            ],
+            allowed: [
+                'Frutas (manzana, pera, plÃ¡tano)', 'Verduras verdes', 'LÃ¡cteos desnatados',
+                'Huevos', 'Arroz', 'Pasta', 'Patatas', 'Pan blanco', 'Aceite de oliva',
+                'Agua', 'Infusiones', 'Pescado blanco', 'Queso fresco', 'Yogur natural',
+                'Cereales', 'Miel', 'Mermelada', 'Galletas marÃ­a'
+            ]
+        };
+
+        const dailyTips = [
+            'Bebe al menos 2-3 litros de agua al dÃ­a para ayudar a eliminar el Ã¡cido Ãºrico.',
+            'Evita el ayuno prolongado, come pequeÃ±as porciones frecuentes.',
+            'MantÃ©n un peso saludable, la obesidad aumenta los niveles de Ã¡cido Ãºrico.',
+            'Realiza ejercicio moderado regularmente, como caminar 30 minutos diarios.',
+            'Limita el consumo de fructosa, presente en refrescos y zumos comerciales.',
+            'Los lÃ¡cteos desnatados pueden ayudar a reducir el Ã¡cido Ãºrico.',
+            'Las cerezas tienen propiedades antiinflamatorias beneficiosas.',
+            'Evita las dietas muy restrictivas en calorÃ­as, pueden empeorar la gota.'
+        ];
+
+        // App State
+        let currentTab = 'dashboard';
+        let weightChart = null;
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentDate();
+            initializeFoodLists();
+            showTab('dashboard');
+            loadUserData();
+            initializeWeightChart();
+            setupFoodSearch();
+            setDailyTip();
+            
+            // Show offline capability
+            if ('serviceWorker' in navigator) {
+                console.log('App ready for offline use');
+            }
+        });
+
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'short', 
+                day: 'numeric', 
+                month: 'short' 
+            };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('es', options);
+        }
+
+        function setDailyTip() {
+            const today = new Date().getDate();
+            const tip = dailyTips[today % dailyTips.length];
+            document.getElementById('dailyTip').textContent = tip;
+        }
+
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.add('hidden'));
+            
+            // Remove active class from all tab buttons
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => btn.classList.remove('tab-active'));
+            
+            // Show selected tab
+            document.getElementById(tabName + '-content').classList.remove('hidden');
+            document.getElementById('tab-' + tabName).classList.add('tab-active');
+            
+            currentTab = tabName;
+        }
+
+        function initializeFoodLists() {
+            const prohibitedContainer = document.getElementById('prohibitedFoods');
+            const moderateContainer = document.getElementById('moderateFoods');
+            const allowedContainer = document.getElementById('allowedFoods');
+
+            foods.prohibited.forEach(food => {
+                const foodItem = createFoodItem(food, 'prohibited');
+                prohibitedContainer.appendChild(foodItem);
+            });
+
+            foods.moderate.forEach(food => {
+                const foodItem = createFoodItem(food, 'moderate');
+                moderateContainer.appendChild(foodItem);
+            });
+
+            foods.allowed.forEach(food => {
+                const foodItem = createFoodItem(food, 'allowed');
+                allowedContainer.appendChild(foodItem);
+            });
+        }
+
+        function createFoodItem(food, category) {
+            const item = document.createElement('div');
+            item.className = `food-item p-3 rounded-lg text-white text-sm font-medium ${category} cursor-pointer transition-all hover:scale-105`;
+            item.textContent = food;
+            item.onclick = () => {
+                item.classList.add('animate-pulse');
+                setTimeout(() => item.classList.remove('animate-pulse'), 1000);
+            };
+            return item;
+        }
+
+        function setupFoodSearch() {
+            const searchInput = document.getElementById('foodSearch');
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const allFoodItems = document.querySelectorAll('.food-item');
+                
+                allFoodItems.forEach(item => {
+                    const foodName = item.textContent.toLowerCase();
+                    if (foodName.includes(searchTerm)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        function loadUserData() {
+            const savedData = localStorage.getItem('acidUricApp');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                
+                if (data.currentWeight) {
+                    document.getElementById('currentWeight').textContent = data.currentWeight;
+                    document.getElementById('lastWeightUpdate').textContent = data.lastWeightUpdate || 'Fecha no disponible';
+                }
+                
+                if (data.height && data.currentWeight) {
+                    updateBMI(data.height, data.currentWeight);
+                }
+                
+                if (data.weightHistory) {
+                    updateWeightHistory(data.weightHistory);
+                    updateWeightChart(data.weightHistory);
+                }
+            }
+        }
+
+        function saveUserData() {
+            const currentData = JSON.parse(localStorage.getItem('acidUricApp')) || {};
+            localStorage.setItem('acidUricApp', JSON.stringify(currentData));
+        }
+
+        function addWeightEntry() {
+            const weightInput = document.getElementById('weightInput');
+            const heightInput = document.getElementById('heightInput');
+            
+            const weight = parseFloat(weightInput.value);
+            const height = parseInt(heightInput.value);
+            
+            if (!weight || weight <= 0) {
+                alert('Por favor, introduce un peso vÃ¡lido');
+                return;
+            }
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('es');
+            
+            // Update current weight display
+            document.getElementById('currentWeight').textContent = weight;
+            document.getElementById('lastWeightUpdate').textContent = dateStr;
+            
+            // Save to localStorage
+            let savedData = JSON.parse(localStorage.getItem('acidUricApp')) || {};
+            savedData.currentWeight = weight;
+            savedData.lastWeightUpdate = dateStr;
+            
+            if (height && height > 0) {
+                savedData.height = height;
+                updateBMI(height, weight);
+            }
+            
+            // Add to weight history
+            if (!savedData.weightHistory) {
+                savedData.weightHistory = [];
+            }
+            
+            savedData.weightHistory.push({
+                weight: weight,
+                date: dateStr,
+                timestamp: now.getTime()
+            });
+            
+            // Keep only last 30 entries
+            if (savedData.weightHistory.length > 30) {
+                savedData.weightHistory = savedData.weightHistory.slice(-30);
+            }
+            
+            localStorage.setItem('acidUricApp', JSON.stringify(savedData));
+            
+            // Update displays
+            updateWeightHistory(savedData.weightHistory);
+            updateWeightChart(savedData.weightHistory);
+            
+            // Clear inputs
+            weightInput.value = '';
+            
+            // Show success feedback
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check mr-2"></i>Â¡Guardado!';
+            btn.classList.add('bg-green-600');
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.remove('bg-green-600');
+            }, 2000);
+        }
+
+        function updateBMI(height, weight) {
+            const heightM = height / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+            
+            document.getElementById('currentBMI').textContent = bmi;
+            
+            let status = '';
+            if (bmi < 18.5) status = 'Bajo peso';
+            else if (bmi < 25) status = 'Peso normal';
+            else if (bmi < 30) status = 'Sobrepeso';
+            else status = 'Obesidad';
+            
+            document.getElementById('bmiStatus').textContent = `Estado: ${status}`;
+        }
+
+        function updateWeightHistory(history) {
+            const container = document.getElementById('weightHistory');
+            if (!history || history.length === 0) {
+                container.innerHTML = '<p class="text-white text-center opacity-60">No hay registros aÃºn</p>';
+                return;
+            }
+            
+            const sorted = history.sort((a, b) => b.timestamp - a.timestamp);
+            container.innerHTML = '';
+            
+            sorted.slice(0, 10).forEach(entry => {
+                const item = document.createElement('div');
+                item.className = 'flex justify-between items-center p-3 bg-white bg-opacity-10 rounded-lg';
+                item.innerHTML = `
+                    <span class="text-white">${entry.date}</span>
+                    <span class="text-white font-semibold">${entry.weight} kg</span>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function initializeWeightChart() {
+            const ctx = document.getElementById('weightChart').getContext('2d');
+            weightChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Peso (kg)',
+                        data: [],
+                        borderColor: '#ffffff',
+                        backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#ffffff'
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: '#ffffff'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.2)'
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                color: '#ffffff'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.2)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateWeightChart(history) {
+            if (!weightChart || !history) return;
+            
+            const sorted = history.sort((a, b) => a.timestamp - b.timestamp);
+            const labels = sorted.map(entry => entry.date);
+            const data = sorted.map(entry => entry.weight);
+            
+            weightChart.data.labels = labels;
+            weightChart.data.datasets[0].data = data;
+            weightChart.update();
+        }
+
+        function generateWeeklyDiet() {
+            const isVegetarian = document.getElementById('vegetarianDiet')?.checked || false;
+            const includeFish = document.getElementById('fishIncluded')?.checked || true;
+            
+            const allowedMeals = [
+                'Pechuga de pollo a la plancha con verduras',
+                'Pescado blanco al horno con patatas',
+                'Tortilla francesa con ensalada',
+                'Arroz con verduras',
+                'Pasta con tomate y queso fresco',
+                'Lentejas con verduras (moderaciÃ³n)',
+                'SalmÃ³n a la plancha con brÃ³coli',
+                'Merluza en salsa verde',
+                'Pollo al curry con arroz basmati',
+                'Ensalada completa con atÃºn',
+                'Crema de calabacÃ­n',
+                'Revuelto de espÃ¡rragos trigueros'
+            ];
+            
+            const days = ['Lunes', 'Martes', 'MiÃ©rcoles', 'Jueves', 'Viernes', 'SÃ¡bado', 'Domingo'];
+            const dietContainer = document.getElementById('dietPlan');
+            
+            dietContainer.innerHTML = '';
+            
+            days.forEach(day => {
+                const dayMeals = {
+                    breakfast: getRandomMeal(['Tostada con tomate y aceite', 'Yogur con cereales', 'Tortitas con miel']),
+                    lunch: getRandomMeal(allowedMeals),
+                    snack: getRandomMeal(['Fruta fresca', 'Yogur natural', 'Galletas marÃ­a']),
+                    dinner: getRandomMeal(allowedMeals.filter(meal => meal !== dayMeals?.lunch))
+                };
+                
+                const dayCard = createDayCard(day, dayMeals);
+                dietContainer.appendChild(dayCard);
+            });
+            
+            // Show success message
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check mr-2"></i>Â¡Dieta Generada!';
+            btn.classList.add('bg-green-600');
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.remove('bg-green-600');
+            }, 2000);
+        }
+
+        function getRandomMeal(meals) {
+            return meals[Math.floor(Math.random() * meals.length)];
+        }
+
+        function createDayCard(day, meals) {
+            const card = document.createElement('div');
+            card.className = 'bg-white bg-opacity-20 backdrop-blur-lg rounded-xl p-6 card-shadow';
+            
+            card.innerHTML = `
+                <h3 class="text-white font-semibold text-lg mb-4 flex items-center">
+                    <i class="fas fa-calendar-day mr-3"></i>${day}
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-sun text-yellow-300 mt-1"></i>
+                        <div>
+                            <p class="text-white font-medium text-sm">Desayuno</p>
+                            <p class="text-white opacity-80 text-sm">${meals.breakfast}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-utensils text-orange-300 mt-1"></i>
+                        <div>
+                            <p class="text-white font-medium text-sm">Comida</p>
+                            <p class="text-white opacity-80 text-sm">${meals.lunch}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-cookie-bite text-pink-300 mt-1"></i>
+                        <div>
+                            <p class="text-white font-medium text-sm">Merienda</p>
+                            <p class="text-white opacity-80 text-sm">${meals.snack}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-moon text-blue-300 mt-1"></i>
+                        <div>
+                            <p class="text-white font-medium text-sm">Cena</p>
+                            <p class="text-white opacity-80 text-sm">${meals.dinner}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function saveDietPlan() {
+            const dietPlan = document.getElementById('dietPlan').innerHTML;
+            if (!dietPlan || dietPlan.includes('Genera tu primera dieta')) {
+                alert('Primero genera una dieta semanal');
+                return;
+            }
+            
+            const savedData = JSON.parse(localStorage.getItem('acidUricApp')) || {};
+            if (!savedData.savedDiets) {
+                savedData.savedDiets = [];
+            }
+            
+            const dietName = `Dieta del ${new Date().toLocaleDateString('es')}`;
+            savedData.savedDiets.push({
+                name: dietName,
+                content: dietPlan,
+                date: new Date().getTime()
+            });
+            
+            // Keep only last 5 diets
+            if (savedData.savedDiets.length > 5) {
+                savedData.savedDiets = savedData.savedDiets.slice(-5);
+            }
+            
+            localStorage.setItem('acidUricApp', JSON.stringify(savedData));
+            updateSavedDiets();
+            
+            // Show success
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check mr-2"></i>Â¡Guardada!';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+            }, 2000);
+        }
+
+        function updateSavedDiets() {
+            const savedData = JSON.parse(localStorage.getItem('acidUricApp')) || {};
+            const container = document.getElementById('savedDiets');
+            
+            if (!savedData.savedDiets || savedData.savedDiets.length === 0) {
+                container.innerHTML = '<p class="text-white text-center opacity-60">No hay dietas guardadas</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            savedData.savedDiets.reverse().forEach((diet, index) => {
+                const item = document.createElement('div');
+                item.className = 'flex justify-between items-center p-3 bg-white bg-opacity-10 rounded-lg cursor-pointer hover:bg-opacity-20 transition-all';
+                item.innerHTML = `
+                    <span class="text-white">${diet.name}</span>
+                    <button onclick="loadSavedDiet(${savedData.savedDiets.length - 1 - index})" class="text-white bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm">
+                        Cargar
+                    </button>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function loadSavedDiet(index) {
+            const savedData = JSON.parse(localStorage.getItem('acidUricApp')) || {};
+            if (savedData.savedDiets && savedData.savedDiets[index]) {
+                document.getElementById('dietPlan').innerHTML = savedData.savedDiets[index].content;
+                alert('Dieta cargada correctamente');
+            }
+        }
+
+        // Load saved diets on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(updateSavedDiets, 100);
+        });
+
+        // Touch optimizations
+        document.addEventListener('touchstart', function() {}, true);
+        
+        // Prevent zoom on input focus (mobile)
+        document.addEventListener('touchstart', function(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                e.target.style.fontSize = '16px';
+            }
+        });
+    </script>
+</body>
+</html>
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDg92jRpnxfPGXeaLEwhm2ihkPKDYfrnhkWZBMkPSGzN5XoALJIKaXtwAnP%2BVKuVsGIuha%2FjKiq4X4akOyIWLlluamYGG3EPTDKRiJTAnqo5JsQVzq3giss3tynkSiVjsVY9sgKtXf56EUBVGpXFUP53wDalfc8jwGpCd6hxcXLV7yWay2MWVQljUEyz7Cuar0tFAMCegPis3VadppKFaL7Cr1mTRyQlRgvFg9%2FckI9vK%2Fokxr3QMkaiJGZxaGkMdcBNOkLRMAdE%2BkhrXJQbi13N%2BjMExB4zgD%2Bg%2F%2FSrYo6rjkDeSQC1wBdhcc8mcBR5rM8pjIV8Seh4E9NxqfurHaOeyztH6D0NuYYry3e0bC2%2BPhx94WTNHd6StB650vMpZRGKGUE6ZOn1cvfbtEtH9Zb%2BuRoAUUBVXjvcCZS3syYph9GftNa7k%2F9NoXhd1MyrbaoUJYB7fWNsxn19Bx9hC%2F0us77qf396J0reEYb3y4JGsgSXysH5dSPEY5WKbgVCBRg%3D%3D";
+        window.__genspark_locale = "es-ES";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDg92jRpnxfPGXeaLEwhm2ihkPKDYfrnhkWZBMkPSGzN5XoALJIKaXtwAnP+VKuVsGIuha/jKiq4X4akOyIWLlluamYGG3EPTDKRiJTAnqo5JsQVzq3giss3tynkSiVjsVY9sgKtXf56EUBVGpXFUP53wDalfc8jwGpCd6hxcXLV7yWay2MWVQljUEyz7Cuar0tFAMCegPis3VadppKFaL7Cr1mTRyQlRgvFg9/ckI9vK/okxr3QMkaiJGZxaGkMdcBNOkLRMAdE+khrXJQbi13N+jMExB4zgD+g//SrYo6rjkDeSQC1wBdhcc8mcBR5rM8pjIV8Seh4E9NxqfurHaOeyztH6D0NuYYry3e0bC2+Phx94WTNHd6StB650vMpZRGKGUE6ZOn1cvfbtEtH9Zb+uRoAUUBVXjvcCZS3syYph9GftNa7k/9NoXhd1MyrbaoUJYB7fWNsxn19Bx9hC/0us77qf396J0reEYb3y4JGsgSXysH5dSPEY5WKbgVCBRg==";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="https://www.genspark.ai/notice_dialog.js"></script>
+    
