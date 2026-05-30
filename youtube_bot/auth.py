@@ -12,11 +12,13 @@ from pathlib import Path
 from google_auth_oauthlib.flow import InstalledAppFlow
 import config
 
+REDIRECT_URI = "http://localhost"
+
 def get_auth_url():
     flow = InstalledAppFlow.from_client_secrets_file(
         config.YOUTUBE_CLIENT_SECRETS_FILE,
         scopes=config.YOUTUBE_SCOPES,
-        redirect_uri="urn:ietf:wg:oauth:2.0:oob",
+        redirect_uri=REDIRECT_URI,
     )
     auth_url, _ = flow.authorization_url(
         access_type="offline",
@@ -27,7 +29,7 @@ def get_auth_url():
 
 def save_token(code: str):
     flow, _ = get_auth_url()
-    flow.fetch_token(code=code)
+    flow.fetch_token(code=code, redirect_uri=REDIRECT_URI)
     credentials = flow.credentials
     with open(config.YOUTUBE_TOKEN_FILE, "wb") as f:
         pickle.dump(credentials, f)
@@ -49,6 +51,8 @@ if __name__ == "__main__":
         print(f"\n{url}\n")
         print("="*60)
         print("PASO 2: Autoriza la app con tu cuenta de YouTube")
-        print("PASO 3: Copia el código que te da Google")
-        print("PASO 4: Pégamelo aquí en el chat")
+        print("PASO 3: Acepta → el navegador intentará abrir localhost (dará error, es normal)")
+        print("PASO 4: Copia el valor de 'code=' que aparece en la barra de direcciones")
+        print("        Ejemplo: http://localhost/?code=4/0ABCD...  ← copia solo el código")
+        print("PASO 5: Pégamelo aquí en el chat")
         print("="*60)
