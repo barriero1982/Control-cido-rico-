@@ -1,0 +1,9 @@
+client_secrets.json
+token.pickle
+*.pickle
+reports/
+scripts/
+videos_to_upload/
+__pycache__/
+*.pyc
+.env
