@@ -11,121 +11,134 @@ from pathlib import Path
 # Simula los patrones detectados en canales exitosos de curiosidades
 SIMULATED_PATTERNS = ["pregunta_directa", "numero_en_titulo", "power_word:increíble"]
 
-# Guiones estilo Bogbi: "¿Qué pasa si...?" — fórmula con 127M vistas
+# Guiones estilo Angelo Motion + Space Sims — "¿Qué pasaría si...?" escenarios imposibles
+# Fórmula con 170M vistas en un solo Short
 CURIOSIDADES = [
     {
-        "title": "¿Qué pasa si no duermes durante 11 días? #Shorts",
-        "hook": "¿Qué pasa si no duermes durante 11 días? Un estudiante lo intentó y casi pierde la razón.",
+        "title": "¿Qué pasaría si apagas el Sol durante 1 año? #Shorts",
+        "hook": "¿Qué pasaría si alguien apagara el Sol durante exactamente 1 año? El resultado no es lo que imaginas.",
         "body": (
-            "En 1964, Randy Gardner de 17 años estuvo despierto 264 horas seguidas. "
-            "Día 2: no podía identificar objetos con el tacto. "
-            "Día 4: tuvo alucinaciones, creyó ser un famoso jugador de fútbol americano. "
-            "Día 6: sus frases dejaron de tener sentido. "
-            "Día 9: los ojos se le cerraban solos aunque estuviera de pie. "
-            "Día 11: no podía terminar una sola oración. "
-            "Después de dormir 14 horas seguidas... se recuperó completamente. "
-            "Pero los científicos que lo monitorearon dijeron que nunca volverían a hacer ese experimento."
+            "Primera hora: la temperatura de la Tierra empieza a caer. "
+            "Primer día: -17 grados en la superficie. Las plantas aún viven. "
+            "Primera semana: -30 grados. Los océanos empiezan a congelarse por los bordes. "
+            "Primer mes: -60 grados. La mayoría de plantas ha muerto. Sin plantas, el oxígeno empieza a agotarse. "
+            "Tres meses: los océanos se congelan por completo en superficie. "
+            "Pero... el núcleo de la Tierra sigue caliente. "
+            "La humanidad sobreviviría bajo tierra, usando energía geotérmica para calentar, "
+            "cultivar bajo luz artificial y potabilizar agua del hielo. "
+            "Al año, cuando el Sol volviera... "
+            "la capa de hielo reflejaría tanta luz que el planeta tardaría décadas en calentarse de nuevo."
         ),
-        "reveal": "El récord sigue en pie porque ningún comité de ética lo aprobaría hoy. ¿Cuántos días crees que aguantarías tú?",
-        "tags": ["sueño", "curiosidades", "ciencia", "cuerpo humano", "experimento", "#Shorts", "datos increíbles"],
+        "reveal": "El mayor peligro no sería el frío. Sería que al volver el Sol, la Tierra ya no sabría cómo absorber su calor. ¿Sobrevivirías tú?",
+        "tags": ["sol", "espacio", "qué pasaría si", "ciencia", "curiosidades", "#Shorts", "universo"],
     },
     {
-        "title": "¿Qué pasa si caes en arena movediza? #Shorts",
-        "hook": "¿Qué pasa si caes en arena movediza? Lo que viste en las películas es completamente falso.",
+        "title": "¿Qué pasaría si cavases un túnel hasta el otro lado de la Tierra? #Shorts",
+        "hook": "¿Qué pasaría si saltaras dentro de un túnel que atraviesa la Tierra de lado a lado?",
         "body": (
-            "Las películas muestran que te hundes hasta desaparecer. Mentira. "
-            "La arena movediza tiene tanta densidad que es físicamente imposible hundirte más de la cintura. "
-            "Tu cuerpo es menos denso que la mezcla de arena y agua, así que flotas. "
-            "El peligro real no es hundirte — es quedarte atascado cuando baja la marea. "
-            "Para salir: mueve las piernas muy despacio en círculos para crear espacio con agua, "
-            "inclínate hacia atrás para distribuir tu peso y sal poco a poco. "
-            "El error fatal es entrar en pánico y agitarte — eso sí te hunde más."
+            "Primero: el calor. A 10 km de profundidad ya hay 300 grados. "
+            "El núcleo externo está a 5,000 grados — el metal está en estado líquido. "
+            "Pero imaginemos que el túnel existe y está protegido. "
+            "Al saltar, caerías acelerando durante los primeros 21 minutos. "
+            "Al pasar el centro de la Tierra, empezarías a desacelerar. "
+            "Llegarías al otro lado exactamente a los 42 minutos — con velocidad cero. "
+            "Si no te agarras, caerías de vuelta. "
+            "Irías y vendrías eternamente como un péndulo humano. "
+            "El dato más loco: da igual dónde hagas el túnel — Madrid a Nueva York "
+            "o Tokio a Buenos Aires — siempre tardarías exactamente 42 minutos."
         ),
-        "reveal": "Hollywood nos mintió durante décadas. La arena movediza mata por hipotermia o marea, no por hundimiento. ¿Lo sabías?",
-        "tags": ["arena movediza", "curiosidades", "supervivencia", "ciencia", "mitos", "#Shorts", "datos curiosos"],
+        "reveal": "42 minutos. Siempre. Es física pura. El diámetro de la Tierra no importa porque la gravedad se ajusta exactamente.",
+        "tags": ["tierra", "gravedad", "qué pasaría si", "física", "curiosidades", "#Shorts", "ciencia"],
     },
     {
-        "title": "¿Qué pasa si te pica la medusa más venenosa del mundo? #Shorts",
-        "hook": "¿Qué pasa si te pica la medusa más venenosa del mundo? Tienes menos de 4 minutos.",
+        "title": "¿Qué pasaría si Júpiter fuera una estrella? #Shorts",
+        "hook": "¿Qué pasaría si Júpiter se convirtiera en una estrella mañana? La Tierra tendría 2 soles.",
         "body": (
-            "Se llama avispa de mar o Chironex fleckeri y vive en Australia. "
-            "Sus tentáculos tienen 5,000 millones de arpones microscópicos que se disparan al contacto. "
-            "En los primeros 30 segundos: dolor tan intenso que las víctimas entran en shock. "
-            "En 2 minutos: el veneno ataca el corazón y paraliza los pulmones. "
-            "Sin tratamiento en 4 minutos, el resultado es casi siempre fatal. "
-            "El antídoto existe pero hay que tenerlo a mano. "
-            "Los buzos australianos llevan vinagre porque neutraliza los arpones no disparados. "
-            "El dato más perturbador: la medusa no sabe que te está picando. Tú eres solo un obstáculo."
+            "Júpiter es el planeta más grande del sistema solar — 318 veces la masa de la Tierra. "
+            "Para convertirse en estrella necesitaría ser 80 veces más grande de lo que es. "
+            "Pero imaginemos que sucede. "
+            "Veríamos una segunda luz en el cielo — más pequeña que el Sol pero visible de día. "
+            "Las noches desaparecerían. La Tierra nunca estaría en completa oscuridad. "
+            "La temperatura global subiría entre 1 y 3 grados — suficiente para alterar los océanos. "
+            "Las mareas serían el doble de intensas. "
+            "Las lunas de Júpiter — incluyendo Europa, donde podría haber vida — se evaporarían. "
+            "Y el año en la Tierra... seguiría siendo exactamente igual."
         ),
-        "reveal": "Es el animal más venenoso del océano y casi invisible en el agua. En Australia matan más personas que los tiburones.",
-        "tags": ["medusa", "animales", "veneno", "curiosidades", "océano", "#Shorts", "datos increíbles"],
+        "reveal": "El Sol es tan masivo que Júpiter estrella apenas cambiaría nuestra órbita. Pero las noches... nunca más volverían.",
+        "tags": ["júpiter", "espacio", "estrellas", "qué pasaría si", "curiosidades", "#Shorts", "universo"],
     },
     {
-        "title": "¿Qué pasa si bebes agua de mar? #Shorts",
-        "hook": "¿Qué pasa si bebes agua de mar cuando estás desesperado de sed? Tu cuerpo hace algo horrible.",
+        "title": "¿Qué pasaría si la Luna desapareciera esta noche? #Shorts",
+        "hook": "¿Qué pasaría si la Luna desapareciera esta noche? En 24 horas la Tierra sería irreconocible.",
         "body": (
-            "El agua de mar tiene 3.5% de sal — el triple de lo que tus riñones pueden procesar. "
-            "Para eliminar esa sal, tus riñones necesitan más agua de la que bebiste. "
-            "Resultado: cuanto más bebes, más sed tienes. "
-            "En pocas horas: dolor de cabeza intenso, náuseas, confusión mental. "
-            "En 1-2 días sin agua dulce: los riñones fallan, el cerebro se deshidrata "
-            "y empiezan las alucinaciones. "
-            "Los náufragos que bebieron agua de mar murieron antes que los que no bebieron nada. "
-            "Dato curioso: los albatros sí pueden beber agua de mar — tienen glándulas especiales "
-            "sobre el pico que filtran la sal como si fueran riñones extra."
+            "Hora 1: las mareas caen al 30% de su potencia normal. "
+            "Los ecosistemas costeros que dependen de las mareas colapsan de inmediato. "
+            "Semana 1: el eje de la Tierra empieza a tambalearse. "
+            "Ahora mismo la Luna lo estabiliza en 23.5 grados. Sin ella, "
+            "ese ángulo podría irse hasta 85 grados en miles de años. "
+            "Con 85 grados de inclinación: los polos apuntarían directamente al Sol. "
+            "Verano en el polo norte significaría 6 meses de luz directa a 70 grados. "
+            "Los días se acortarían — sin la Luna frenando la rotación, "
+            "dentro de millones de años el día duraría 6 horas. "
+            "Y las noches... serían completamente negras. Sin Luna, sin luz reflejada."
         ),
-        "reveal": "Beber agua de mar acelera la muerte. Los marineros lo sabían desde hace siglos pero en la desesperación muchos lo olvidaban.",
-        "tags": ["agua de mar", "supervivencia", "curiosidades", "cuerpo humano", "ciencia", "#Shorts", "datos curiosos"],
+        "reveal": "La Luna no es solo decoración. Es el sistema de estabilización de la Tierra. Sin ella, la vida compleja probablemente nunca habría existido.",
+        "tags": ["luna", "espacio", "qué pasaría si", "tierra", "curiosidades", "#Shorts", "ciencia"],
     },
     {
-        "title": "¿Qué pasa si abres los ojos en el espacio sin traje? #Shorts",
-        "hook": "¿Qué pasa si quedas expuesto al espacio exterior sin traje? No explota como en las películas.",
+        "title": "¿Qué pasaría si la Tierra girara el doble de rápido? #Shorts",
+        "hook": "¿Qué pasaría si la Tierra girara al doble de velocidad? El día duraría 12 horas... pero eso sería lo de menos.",
         "body": (
-            "Hollywood miente otra vez. No explotas. Esto es lo que realmente pasa: "
-            "Segundos 1-2: el aire sale de tus pulmones, no los infles o estallarán. "
-            "Segundos 3-10: el agua en tu lengua y ojos empieza a evaporarse — sientes frío extremo. "
-            "Segundo 15: pierdes el conocimiento por falta de oxígeno. "
-            "Tu piel se hincha al doble por los gases internos pero no revienta. "
-            "Si te rescatan antes de 90 segundos, sobrevives sin daño permanente. "
-            "Más de 90 segundos: daño cerebral irreversible. "
-            "Un técnico de la NASA sobrevivió 15 segundos de exposición accidental en 1966 "
-            "y describió que lo último que sintió fue el agua de su lengua evaporarse."
+            "Al doble de velocidad de rotación, la fuerza centrífuga en el ecuador aumentaría. "
+            "Pesarías un 0.3% menos — casi imperceptible. "
+            "Pero los océanos sí lo notarían: el agua migra hacia el ecuador. "
+            "El nivel del mar subiría 90 metros en el ecuador y bajaría en los polos. "
+            "Ciudades como Miami, Bangkok o Mumbai quedarían bajo el agua. "
+            "Los vientos se dispararían — los huracanes serían permanentes en las costas. "
+            "Más velocidad aún: al triple, los océanos formarían un anillo de agua en el ecuador "
+            "y los continentes quedarían expuestos en los polos. "
+            "Al quíntuple de velocidad... la Tierra empezaría a perder su forma esférica "
+            "y en miles de años se desintegraría."
         ),
-        "reveal": "El espacio no te mata explotando. Te mata en silencio, apagándote como una vela sin oxígeno.",
-        "tags": ["espacio", "NASA", "curiosidades", "ciencia", "astronomía", "#Shorts", "datos increíbles"],
+        "reveal": "La velocidad de rotación actual es exactamente la que permite que exista agua líquida en los lugares donde vivimos. No es casualidad.",
+        "tags": ["tierra", "rotación", "qué pasaría si", "física", "curiosidades", "#Shorts", "ciencia"],
     },
     {
-        "title": "¿Qué pasa si te tragas un chicle? #Shorts",
-        "hook": "¿Qué pasa si te tragas un chicle? Tu mamá te dijo que tardaba 7 años en digerirse. Mentira.",
+        "title": "¿Qué pasaría si un agujero negro se acercara al sistema solar? #Shorts",
+        "hook": "¿Qué pasaría si un agujero negro se acercara a nuestro sistema solar? No haría lo que crees.",
         "body": (
-            "La base del chicle — resinas, ceras y elastómeros — efectivamente no se digiere. "
-            "Pero eso no significa que se quede dentro. "
-            "Tu sistema digestivo lo trata como cualquier cosa indigerible: lo mueve hacia afuera. "
-            "En condiciones normales, sale en 40-80 horas. Exactamente igual que las semillas. "
-            "¿Cuándo SÍ es peligroso? Si tragas varios chicles en poco tiempo. "
-            "En niños pequeños se han formado obstrucciones llamadas bezoares al combinar "
-            "chicle con semillas u otros objetos. "
-            "Pero un chicle ocasional... sale solo."
+            "Primero desmontamos el mito: los agujeros negros no aspiran todo a su alrededor. "
+            "Si el Sol se convirtiera en agujero negro ahora mismo, la Tierra seguiría en su órbita. "
+            "Pero si uno se acercara desde fuera del sistema solar... "
+            "A 1 año luz de distancia: las órbitas de los planetas exteriores empezarían a distorsionarse. "
+            "A 6 meses luz: Neptuno y Urano serían expulsados del sistema solar. "
+            "A 1 mes luz: la órbita de la Tierra se volvería elíptica e inestable. "
+            "Inviernos de -150 grados alternando con veranos de 150 grados. "
+            "A 1 semana luz: las mareas gravitacionales estirarían la corteza terrestre. "
+            "Volcanes en cada continente de forma simultánea. "
+            "No habría tiempo de reacción. No habría lugar adonde ir."
         ),
-        "reveal": "7 años era el cuento que te contaban para que no tragaras chicles. La realidad es mucho menos dramática. ¿Te lo habían dicho?",
-        "tags": ["chicle", "curiosidades", "mitos", "digestión", "cuerpo humano", "#Shorts", "sabías que"],
+        "reveal": "El universo tiene agujeros negros errantes moviéndose por la galaxia. La razón por la que no sabemos de ninguno cerca... es porque aún no los hemos detectado.",
+        "tags": ["agujero negro", "espacio", "qué pasaría si", "universo", "curiosidades", "#Shorts", "NASA"],
     },
     {
-        "title": "¿Qué pasa si te caes en un volcán? #Shorts",
-        "hook": "¿Qué pasa si caes dentro de un volcán activo? No te hundes como en las películas.",
+        "title": "¿Qué pasaría si la gravedad de la Tierra se duplicara? #Shorts",
+        "hook": "¿Qué pasaría si al despertar mañana la gravedad de la Tierra fuera el doble? Serías aplastado antes del desayuno.",
         "body": (
-            "La lava parece líquida pero es entre 100,000 y 1,000,000 veces más densa que el agua. "
-            "No te hundes — flotas encima. O más bien, lo que queda de ti. "
-            "A 1,000 grados centígrados, el impacto con la superficie provoca una explosión "
-            "de vapor instantánea antes de que toques la lava. "
-            "Tu cuerpo no llega a sumergirse: se incinera en menos de un segundo. "
-            "¿Cómo lo sabemos? En 1993, ocho vulcanólogos cayeron accidentalmente en el Galeras, Colombia. "
-            "No quedaron restos recuperables. "
-            "Lo que ves en las películas — el héroe hundiéndose lentamente — "
-            "es físicamente imposible."
+            "Con gravedad doble, pesarías el doble de inmediato. "
+            "Una persona de 70 kg se sentiría de 140 kg. "
+            "Caminar sería como cargar a otra persona sobre los hombros. "
+            "Los edificios de más de 3 plantas colapsarían — no fueron diseñados para eso. "
+            "Los aviones no podrían despegar — necesitarían el doble de empuje. "
+            "Los pájaros y los insectos voladores desaparecerían. "
+            "La atmósfera se comprimiría y sería más densa — respirar costaría más esfuerzo. "
+            "Los árboles no podrían crecer más de 3 metros. "
+            "Pero lo más brutal: el corazón humano no está diseñado para bombear sangre "
+            "contra el doble de gravedad. "
+            "Los infartos se dispararían en las primeras horas."
         ),
-        "reveal": "La lava no te traga. Te borra. Es el único caso donde Hollywood subestima la realidad.",
-        "tags": ["volcán", "lava", "curiosidades", "ciencia", "geología", "#Shorts", "datos increíbles"],
+        "reveal": "La gravedad actual es exactamente la necesaria para que la vida compleja como la nuestra sea posible. Ni un poco más. Ni un poco menos.",
+        "tags": ["gravedad", "tierra", "qué pasaría si", "física", "curiosidades", "#Shorts", "ciencia"],
     },
 ]
 
