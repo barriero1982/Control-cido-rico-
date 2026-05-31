@@ -11,110 +11,121 @@ from pathlib import Path
 # Simula los patrones detectados en canales exitosos de curiosidades
 SIMULATED_PATTERNS = ["pregunta_directa", "numero_en_titulo", "power_word:increíble"]
 
-# Banco de curiosidades reales verificadas
+# Guiones estilo Bogbi: "¿Qué pasa si...?" — fórmula con 127M vistas
 CURIOSIDADES = [
     {
-        "title": "¿Sabías que los pulpos tienen 3 corazones? #Shorts",
-        "hook": "¿Sabías que los pulpos tienen 3 corazones y 2 de ellos se detienen cuando nadan?",
+        "title": "¿Qué pasa si no duermes durante 11 días? #Shorts",
+        "hook": "¿Qué pasa si no duermes durante 11 días? Un estudiante lo intentó y casi pierde la razón.",
         "body": (
-            "Así es. El pulpo tiene tres corazones: uno principal que bombea sangre al cuerpo "
-            "y dos branquiales que bombean sangre a las branquias. "
-            "Pero cuando el pulpo nada, los dos corazones branquiales se detienen, "
-            "lo que lo cansa muy rápido. "
-            "Por eso prefieren arrastrarse en lugar de nadar. "
-            "Además, su sangre no es roja sino AZUL, porque contiene cobre en lugar de hierro."
+            "En 1964, Randy Gardner de 17 años estuvo despierto 264 horas seguidas. "
+            "Día 2: no podía identificar objetos con el tacto. "
+            "Día 4: tuvo alucinaciones, creyó ser un famoso jugador de fútbol americano. "
+            "Día 6: sus frases dejaron de tener sentido. "
+            "Día 9: los ojos se le cerraban solos aunque estuviera de pie. "
+            "Día 11: no podía terminar una sola oración. "
+            "Después de dormir 14 horas seguidas... se recuperó completamente. "
+            "Pero los científicos que lo monitorearon dijeron que nunca volverían a hacer ese experimento."
         ),
-        "reveal": "El pulpo también puede cambiar de color en menos de 1 segundo. ¿Conocías estos datos?",
-        "tags": ["pulpo", "animales", "curiosidades", "biología", "océano", "#Shorts", "datos curiosos"],
+        "reveal": "El récord sigue en pie porque ningún comité de ética lo aprobaría hoy. ¿Cuántos días crees que aguantarías tú?",
+        "tags": ["sueño", "curiosidades", "ciencia", "cuerpo humano", "experimento", "#Shorts", "datos increíbles"],
     },
     {
-        "title": "El 99% no sabe cuánto tardas en tomar una decisión #Shorts",
-        "hook": "Tu cerebro toma decisiones 7 segundos ANTES de que seas consciente de ellas.",
+        "title": "¿Qué pasa si caes en arena movediza? #Shorts",
+        "hook": "¿Qué pasa si caes en arena movediza? Lo que viste en las películas es completamente falso.",
         "body": (
-            "En 2008, investigadores de la Universidad de Bremen demostraron con resonancia magnética "
-            "que el cerebro activa las redes de decisión hasta 7 segundos antes de que "
-            "la persona crea que 'decidió'. "
-            "Lo que llamamos 'libre albedrío' puede ser en realidad el cerebro ejecutando "
-            "un proceso que ya comenzó sin que lo sepas. "
-            "Cada vez que crees estar eligiendo libremente... quizás ya estaba decidido."
+            "Las películas muestran que te hundes hasta desaparecer. Mentira. "
+            "La arena movediza tiene tanta densidad que es físicamente imposible hundirte más de la cintura. "
+            "Tu cuerpo es menos denso que la mezcla de arena y agua, así que flotas. "
+            "El peligro real no es hundirte — es quedarte atascado cuando baja la marea. "
+            "Para salir: mueve las piernas muy despacio en círculos para crear espacio con agua, "
+            "inclínate hacia atrás para distribuir tu peso y sal poco a poco. "
+            "El error fatal es entrar en pánico y agitarte — eso sí te hunde más."
         ),
-        "reveal": "La neurociencia moderna sigue sin ponerse de acuerdo sobre lo que esto significa para el libre albedrío.",
-        "tags": ["cerebro", "neurociencia", "psicología", "curiosidades", "mente", "#Shorts", "datos curiosos"],
+        "reveal": "Hollywood nos mintió durante décadas. La arena movediza mata por hipotermia o marea, no por hundimiento. ¿Lo sabías?",
+        "tags": ["arena movediza", "curiosidades", "supervivencia", "ciencia", "mitos", "#Shorts", "datos curiosos"],
     },
     {
-        "title": "¿Por qué no puedes hacer cosquillas a ti mismo? #Shorts",
-        "hook": "¿Por qué es imposible hacerte cosquillas a ti mismo? La respuesta involucra al cerebelo.",
+        "title": "¿Qué pasa si te pica la medusa más venenosa del mundo? #Shorts",
+        "hook": "¿Qué pasa si te pica la medusa más venenosa del mundo? Tienes menos de 4 minutos.",
         "body": (
-            "Tu cerebelo predice exactamente qué sensaciones va a producir tu propio movimiento "
-            "y cancela la señal antes de que llegue como 'sorpresa'. "
-            "Las cosquillas solo funcionan cuando el toque es inesperado. "
-            "Como tu cerebro sabe que eres tú quien se toca, elimina el elemento sorpresa "
-            "y con eso... elimina las cosquillas. "
-            "Los científicos usan esto para estudiar esquizofrenia: "
-            "los pacientes SÍ pueden hacerse cosquillas porque su cerebro no predice sus propios movimientos."
+            "Se llama avispa de mar o Chironex fleckeri y vive en Australia. "
+            "Sus tentáculos tienen 5,000 millones de arpones microscópicos que se disparan al contacto. "
+            "En los primeros 30 segundos: dolor tan intenso que las víctimas entran en shock. "
+            "En 2 minutos: el veneno ataca el corazón y paraliza los pulmones. "
+            "Sin tratamiento en 4 minutos, el resultado es casi siempre fatal. "
+            "El antídoto existe pero hay que tenerlo a mano. "
+            "Los buzos australianos llevan vinagre porque neutraliza los arpones no disparados. "
+            "El dato más perturbador: la medusa no sabe que te está picando. Tú eres solo un obstáculo."
         ),
-        "reveal": "Si puedes hacerte cosquillas a ti mismo, sería una señal de alteración en el cerebelo. ¿Lo sabías?",
-        "tags": ["cerebro", "curiosidades", "ciencia", "cerebelo", "cuerpo humano", "#Shorts", "hechos increíbles"],
+        "reveal": "Es el animal más venenoso del océano y casi invisible en el agua. En Australia matan más personas que los tiburones.",
+        "tags": ["medusa", "animales", "veneno", "curiosidades", "océano", "#Shorts", "datos increíbles"],
     },
     {
-        "title": "5 datos que cambiarán cómo ves el tiempo #Shorts",
-        "hook": "El tiempo no pasa igual para todos. Einstein lo demostró con un reloj en una montaña.",
+        "title": "¿Qué pasa si bebes agua de mar? #Shorts",
+        "hook": "¿Qué pasa si bebes agua de mar cuando estás desesperado de sed? Tu cuerpo hace algo horrible.",
         "body": (
-            "Dato 1: Un reloj en la cima del Everest avanza más rápido que uno al nivel del mar. "
-            "La gravedad literalmente frena el tiempo. "
-            "Dato 2: Los GPS tienen que corregir esta diferencia cada día o se desfasarían. "
-            "Dato 3: Si viajaras al 99% de la velocidad de la luz durante 1 año, "
-            "en la Tierra habrían pasado 7 años. "
-            "Dato 4: El universo tiene 13,800 millones de años pero eso depende de dónde lo midas. "
-            "Dato 5: El 'presente' no existe físicamente — es apenas una construcción del cerebro."
+            "El agua de mar tiene 3.5% de sal — el triple de lo que tus riñones pueden procesar. "
+            "Para eliminar esa sal, tus riñones necesitan más agua de la que bebiste. "
+            "Resultado: cuanto más bebes, más sed tienes. "
+            "En pocas horas: dolor de cabeza intenso, náuseas, confusión mental. "
+            "En 1-2 días sin agua dulce: los riñones fallan, el cerebro se deshidrata "
+            "y empiezan las alucinaciones. "
+            "Los náufragos que bebieron agua de mar murieron antes que los que no bebieron nada. "
+            "Dato curioso: los albatros sí pueden beber agua de mar — tienen glándulas especiales "
+            "sobre el pico que filtran la sal como si fueran riñones extra."
         ),
-        "reveal": "El tiempo es probablemente la ilusión más perfecta que existe. ¿Cuál de estos 5 datos te sorprendió más?",
-        "tags": ["tiempo", "física", "Einstein", "relatividad", "curiosidades", "#Shorts", "ciencia"],
+        "reveal": "Beber agua de mar acelera la muerte. Los marineros lo sabían desde hace siglos pero en la desesperación muchos lo olvidaban.",
+        "tags": ["agua de mar", "supervivencia", "curiosidades", "cuerpo humano", "ciencia", "#Shorts", "datos curiosos"],
     },
     {
-        "title": "El lugar más silencioso del mundo te volvería loco #Shorts",
-        "hook": "Existe un cuarto tan silencioso que nadie aguanta más de 45 minutos dentro.",
+        "title": "¿Qué pasa si abres los ojos en el espacio sin traje? #Shorts",
+        "hook": "¿Qué pasa si quedas expuesto al espacio exterior sin traje? No explota como en las películas.",
         "body": (
-            "Se llama cámara anecoica y está en los laboratorios de Microsoft en Redmond. "
-            "Absorbe el 99.99% del sonido. "
-            "Dentro, empiezas a escuchar tu propio corazón latir, tu estómago digiriendo, "
-            "hasta el flujo de sangre en tus oídos. "
-            "El récord lo tiene un investigador que aguantó 1 hora 7 minutos "
-            "y describió la experiencia como 'aterradora'. "
-            "El silencio absoluto no es tranquilidad — es desorientación total porque "
-            "nuestro cerebro usa el sonido ambiente para ubicarse en el espacio."
+            "Hollywood miente otra vez. No explotas. Esto es lo que realmente pasa: "
+            "Segundos 1-2: el aire sale de tus pulmones, no los infles o estallarán. "
+            "Segundos 3-10: el agua en tu lengua y ojos empieza a evaporarse — sientes frío extremo. "
+            "Segundo 15: pierdes el conocimiento por falta de oxígeno. "
+            "Tu piel se hincha al doble por los gases internos pero no revienta. "
+            "Si te rescatan antes de 90 segundos, sobrevives sin daño permanente. "
+            "Más de 90 segundos: daño cerebral irreversible. "
+            "Un técnico de la NASA sobrevivió 15 segundos de exposición accidental en 1966 "
+            "y describió que lo último que sintió fue el agua de su lengua evaporarse."
         ),
-        "reveal": "El silencio perfecto no es paz: es la ausencia de todo lo que tu cerebro usa para sentirse normal.",
-        "tags": ["silencio", "curiosidades", "psicología", "ciencia", "mente", "#Shorts", "datos increíbles"],
+        "reveal": "El espacio no te mata explotando. Te mata en silencio, apagándote como una vela sin oxígeno.",
+        "tags": ["espacio", "NASA", "curiosidades", "ciencia", "astronomía", "#Shorts", "datos increíbles"],
     },
     {
-        "title": "¿Sabías que Cleopatra vivió más cerca de nosotros que de las pirámides? #Shorts",
-        "hook": "Cleopatra vivió más cerca en el tiempo de nosotros que de la construcción de las pirámides.",
+        "title": "¿Qué pasa si te tragas un chicle? #Shorts",
+        "hook": "¿Qué pasa si te tragas un chicle? Tu mamá te dijo que tardaba 7 años en digerirse. Mentira.",
         "body": (
-            "Las pirámides de Giza se construyeron hace unos 4,500 años, alrededor del 2,560 a.C. "
-            "Cleopatra nació en el 69 a.C. — es decir, 2,500 años DESPUÉS de las pirámides. "
-            "Nosotros estamos a solo 2,093 años de Cleopatra. "
-            "Dicho de otra forma: Cleopatra está más cerca de nosotros que de los constructores "
-            "de las pirámides que ella misma visitaba como monumentos históricos. "
-            "Para Cleopatra, las pirámides ya eran antigüedad."
+            "La base del chicle — resinas, ceras y elastómeros — efectivamente no se digiere. "
+            "Pero eso no significa que se quede dentro. "
+            "Tu sistema digestivo lo trata como cualquier cosa indigerible: lo mueve hacia afuera. "
+            "En condiciones normales, sale en 40-80 horas. Exactamente igual que las semillas. "
+            "¿Cuándo SÍ es peligroso? Si tragas varios chicles en poco tiempo. "
+            "En niños pequeños se han formado obstrucciones llamadas bezoares al combinar "
+            "chicle con semillas u otros objetos. "
+            "Pero un chicle ocasional... sale solo."
         ),
-        "reveal": "La historia humana es tan larga que incluso sus personajes más antiguos vivían rodeados de historia aún más antigua.",
-        "tags": ["historia", "Cleopatra", "pirámides", "Egipto", "curiosidades", "#Shorts", "datos históricos"],
+        "reveal": "7 años era el cuento que te contaban para que no tragaras chicles. La realidad es mucho menos dramática. ¿Te lo habían dicho?",
+        "tags": ["chicle", "curiosidades", "mitos", "digestión", "cuerpo humano", "#Shorts", "sabías que"],
     },
     {
-        "title": "Los árboles se comunican y se ayudan entre sí #Shorts",
-        "hook": "Los árboles de un bosque se envían azúcar unos a otros cuando alguno está enfermo.",
+        "title": "¿Qué pasa si te caes en un volcán? #Shorts",
+        "hook": "¿Qué pasa si caes dentro de un volcán activo? No te hundes como en las películas.",
         "body": (
-            "Bajo cada bosque existe una red de hongos microscópicos llamada 'wood wide web'. "
-            "Los árboles conectan sus raíces a través de esta red y se pasan nutrientes. "
-            "Un árbol madre puede alimentar hasta 47 crías a través de esta red. "
-            "Cuando un árbol es atacado por insectos, libera señales químicas "
-            "que los árboles vecinos detectan y usan para reforzar sus propias defensas. "
-            "Los árboles viejos actúan como 'nodos centrales' de la red — "
-            "cuando se tala un árbol anciano, toda la red del área se debilita."
+            "La lava parece líquida pero es entre 100,000 y 1,000,000 veces más densa que el agua. "
+            "No te hundes — flotas encima. O más bien, lo que queda de ti. "
+            "A 1,000 grados centígrados, el impacto con la superficie provoca una explosión "
+            "de vapor instantánea antes de que toques la lava. "
+            "Tu cuerpo no llega a sumergirse: se incinera en menos de un segundo. "
+            "¿Cómo lo sabemos? En 1993, ocho vulcanólogos cayeron accidentalmente en el Galeras, Colombia. "
+            "No quedaron restos recuperables. "
+            "Lo que ves en las películas — el héroe hundiéndose lentamente — "
+            "es físicamente imposible."
         ),
-        "reveal": "Un bosque no es un conjunto de árboles individuales. Es un único organismo que respira, se comunica y se cuida.",
-        "tags": ["naturaleza", "árboles", "bosque", "biología", "curiosidades", "#Shorts", "plantas"],
+        "reveal": "La lava no te traga. Te borra. Es el único caso donde Hollywood subestima la realidad.",
+        "tags": ["volcán", "lava", "curiosidades", "ciencia", "geología", "#Shorts", "datos increíbles"],
     },
 ]
 
