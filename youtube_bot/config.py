@@ -10,6 +10,7 @@ YOUTUBE_CLIENT_SECRETS_FILE = "client_secrets.json"  # descarga desde Google Clo
 YOUTUBE_SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/drive.readonly",
 ]
 YOUTUBE_TOKEN_FILE = "token.pickle"  # se genera automáticamente al autenticarse
 
