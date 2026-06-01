@@ -7,3 +7,4 @@ videos_to_upload/
 __pycache__/
 *.pyc
 .env
+.code_verifier
