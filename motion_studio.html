@@ -17,9 +17,7 @@
       --bg: #0b0f19;
       --card-bg: #111827;
       --card-border: #1f293d;
-      --card-hover: #1e293b;
       --accent: #6366f1;
-      --accent-hover: #4f46e5;
       --accent-glow: rgba(99, 102, 241, 0.35);
       --cyan: #06b6d4;
       --green: #10b981;
@@ -30,16 +28,11 @@
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
-      --font: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font: 'Outfit', sans-serif;
       --mono: 'JetBrains Mono', monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--font);
       background: radial-gradient(circle at 50% 0%, #172033 0%, var(--bg) 70%);
@@ -48,12 +41,11 @@
       overflow-x: hidden;
     }
 
-    /* HEADER */
     header {
-      background: rgba(17, 24, 39, 0.85);
+      background: rgba(17, 24, 39, 0.9);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--card-border);
-      padding: 1rem 2rem;
+      padding: 0.9rem 2rem;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -64,125 +56,68 @@
       gap: 1rem;
     }
 
-    .logo-area {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
+    .logo-area { display: flex; align-items: center; gap: 0.85rem; }
     .logo-icon {
-      width: 42px;
-      height: 42px;
+      width: 40px; height: 40px;
       background: linear-gradient(135deg, #6366f1, #06b6d4);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      box-shadow: 0 0 20px var(--accent-glow);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 0 16px var(--accent-glow);
     }
-
     .logo-text h1 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      background: linear-gradient(to right, #fff, #cbd5e1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .logo-text p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .header-badges {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.35rem 0.75rem;
-      border-radius: 9999px;
-      background: rgba(99, 102, 241, 0.15);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      color: #a5b4fc;
-    }
-
-    .badge-live {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(16, 185, 129, 0.3);
-      color: #6ee7b7;
-    }
-
-    .badge-live .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: #10b981;
-      border-radius: 50%;
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.75); }
-    }
-
-    /* MAIN LAYOUT */
-    main {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 1.5rem 1.5rem 3rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    /* TOP BANNER */
-    .top-banner {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(6, 182, 212, 0.08));
-      border: 1px solid rgba(99, 102, 241, 0.25);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .top-banner-text {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-
-    .top-banner-text strong {
       color: #fff;
     }
+    .logo-text p { font-size: 0.78rem; color: var(--text-muted); }
 
-    .top-banner-actions {
+    .header-badges { display: flex; align-items: center; gap: 0.6rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.72rem; font-weight: 600;
+      padding: 0.3rem 0.7rem; border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; background: #10b981;
+      border-radius: 50%; animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 3rem;
       display: flex;
-      gap: 0.5rem;
+      flex-direction: column;
+      gap: 1.25rem;
     }
 
-    /* WORKSPACE DUAL CANVAS */
+    /* ERROR & UPLOAD BANNER */
+    .alert-banner {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .alert-content { display: flex; align-items: center; gap: 0.75rem; font-size: 0.88rem; }
+    .alert-icon { font-size: 1.5rem; }
+
+    /* WORKSPACE */
     .workspace-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
-
-    @media (max-width: 960px) {
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 900px) { .workspace-grid { grid-template-columns: 1fr; } }
 
     .panel-card {
       background: var(--card-bg);
@@ -193,446 +128,257 @@
       flex-direction: column;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
-
     .panel-header {
-      padding: 0.9rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       background: rgba(255, 255, 255, 0.02);
       border-bottom: 1px solid var(--card-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-
     .panel-title {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fff;
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.95rem; font-weight: 700; color: #fff;
     }
+    .panel-sub { font-size: 0.75rem; color: var(--cyan); font-family: var(--mono); }
 
-    .panel-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-family: var(--mono);
-    }
-
-    /* VIEWPORT CANVAS CONTAINER */
     .viewport-box {
       position: relative;
       width: 100%;
-      height: 480px;
+      height: 460px;
       background: #06080e;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
-
     .viewport-box canvas, .viewport-box video {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       object-fit: contain;
     }
-
     .canvas-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 10;
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 10;
     }
 
-    /* HUD OVERLAY */
-    .hud-overlay {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 20;
-      pointer-events: none;
-      display: flex;
+    /* UPLOAD DROPZONE OVERLAY */
+    .dropzone-overlay {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 25;
+      display: none;
       flex-direction: column;
-      gap: 0.35rem;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      border: 3px dashed var(--accent);
     }
+    .dropzone-overlay.active { display: flex; }
 
+    .hud-overlay {
+      position: absolute; top: 12px; left: 12px;
+      z-index: 20; pointer-events: none;
+      display: flex; flex-direction: column; gap: 0.35rem;
+    }
     .hud-chip {
       background: rgba(11, 15, 25, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(8px);
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-family: var(--mono);
+      padding: 0.25rem 0.6rem; border-radius: 6px;
+      font-size: 0.72rem; font-family: var(--mono);
       color: var(--cyan);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
     }
-
-    .hud-chip span {
-      color: #fff;
-      font-weight: 600;
-    }
+    .hud-chip span { color: #fff; font-weight: 600; }
 
     .hud-telemetry {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 20;
-      pointer-events: none;
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-family: var(--mono);
-      font-size: 0.7rem;
+      position: absolute; bottom: 12px; left: 12px; right: 12px;
+      z-index: 20; pointer-events: none;
+      display: flex; justify-content: space-between; gap: 0.4rem;
+      font-family: var(--mono); font-size: 0.68rem;
     }
-
     .telemetry-card {
       background: rgba(11, 15, 25, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(8px);
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
+      padding: 0.3rem 0.5rem; border-radius: 6px;
       color: #94a3b8;
     }
+    .telemetry-card strong { color: #38bdf8; }
 
-    .telemetry-card strong {
-      color: #38bdf8;
-    }
-
-    /* TOOLBAR CONTROLS */
     .panel-controls {
-      padding: 1.25rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.85rem;
       background: #0d121f;
     }
-
     .controls-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.6rem;
-    }
-
-    .control-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      min-width: 90px;
-    }
-
-    /* BUTTONS & PILLS */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       gap: 0.5rem;
-      font-family: var(--font);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.55rem 1rem;
-      border-radius: var(--radius-sm);
+    }
+    .control-label {
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--text-muted); text-transform: uppercase;
+      letter-spacing: 0.05em; min-width: 85px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.45rem; font-family: var(--font);
+      font-size: 0.8rem; font-weight: 600;
+      padding: 0.5rem 0.9rem; border-radius: var(--radius-sm);
       border: 1px solid var(--card-border);
-      background: #1e293b;
-      color: #fff;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-decoration: none;
+      background: #1e293b; color: #fff;
+      cursor: pointer; transition: all 0.18s ease;
       user-select: none;
     }
-
-    .btn:hover {
-      background: #334155;
-      border-color: #475569;
-      transform: translateY(-1px);
-    }
-
-    .btn:active {
-      transform: translateY(0);
-    }
-
+    .btn:hover { background: #334155; transform: translateY(-1px); }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), #4f46e5);
       border-color: #6366f1;
-      box-shadow: 0 4px 14px var(--accent-glow);
+      box-shadow: 0 4px 12px var(--accent-glow);
     }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #4f46e5, #4338ca);
-      box-shadow: 0 6px 20px var(--accent-glow);
-    }
-
-    .btn-record {
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      border-color: #f43f5e;
-      color: #fff;
-    }
-
-    .btn-record.recording {
-      background: #ef4444;
-      animation: recordGlow 1.2s infinite alternate;
-    }
-
-    @keyframes recordGlow {
-      from { box-shadow: 0 0 5px #ef4444; }
-      to { box-shadow: 0 0 20px #ef4444; }
-    }
-
     .btn-outline {
       background: transparent;
       border-color: rgba(255, 255, 255, 0.15);
       color: #cbd5e1;
     }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: #94a3b8;
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.15);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fda4af;
     }
-
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      flex: 1;
+    .btn-record {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      border-color: #f43f5e;
     }
+    .btn-record.recording {
+      background: #ef4444;
+      animation: recordGlow 1.2s infinite alternate;
+    }
+    @keyframes recordGlow { from{box-shadow:0 0 4px #ef4444;} to{box-shadow:0 0 18px #ef4444;} }
 
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.35rem; flex: 1; }
     .pill-btn {
-      font-size: 0.78rem;
-      padding: 0.4rem 0.8rem;
+      font-size: 0.75rem; padding: 0.35rem 0.75rem;
       border-radius: 9999px;
       border: 1px solid var(--card-border);
-      background: #162032;
-      color: #cbd5e1;
-      cursor: pointer;
-      transition: all 0.15s;
+      background: #162032; color: #cbd5e1;
+      cursor: pointer; transition: all 0.15s;
     }
-
-    .pill-btn:hover {
-      background: #223049;
-      color: #fff;
-    }
-
+    .pill-btn:hover { background: #223049; color: #fff; }
     .pill-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
+      background: var(--accent); border-color: var(--accent);
+      color: #fff; font-weight: 600;
       box-shadow: 0 0 10px var(--accent-glow);
     }
 
-    /* SLIDERS & TOGGLES */
-    .slider-container {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex: 1;
-      min-width: 160px;
-    }
-
-    .slider-container input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-      height: 6px;
-      border-radius: 3px;
-      cursor: pointer;
-    }
-
-    .slider-val {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: #94a3b8;
-      min-width: 35px;
-    }
-
-    /* BOTTOM BAR - PLAYBACK & RECORDING */
     .playback-bar {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: var(--radius-md);
-      padding: 1rem 1.5rem;
-      display: flex;
-      align-items: center;
+      padding: 0.9rem 1.25rem;
+      display: flex; align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      flex-wrap: wrap; gap: 1rem;
     }
-
-    .playback-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
     .timeline-container {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      min-width: 260px;
+      flex: 1; display: flex; align-items: center;
+      gap: 0.75rem; min-width: 240px;
     }
-
     .timeline-slider {
-      flex: 1;
-      height: 6px;
+      flex: 1; height: 6px;
       accent-color: var(--cyan);
-      border-radius: 3px;
-      cursor: pointer;
+      border-radius: 3px; cursor: pointer;
     }
+    .time-display { font-family: var(--mono); font-size: 0.78rem; color: #94a3b8; }
 
-    .time-display {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: #94a3b8;
-    }
-
-    /* ASSISTANT DIRECT ACTION SECTION */
-    .direct-assist-box {
-      background: linear-gradient(135deg, #131d33 0%, #1e1b4b 100%);
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 2rem;
-      align-items: center;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
-    }
-
-    @media (max-width: 850px) {
-      .direct-assist-box {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .assist-content h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .assist-content p {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
-
-    .assist-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .step-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.7rem;
-      font-size: 0.85rem;
-      color: #e2e8f0;
-    }
-
-    .step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.75rem;
-      display: flex;
+    /* UPLOAD MODAL */
+    .modal-backdrop {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: none;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
+      padding: 1.5rem;
     }
-
-    .assist-card-preview {
-      background: rgba(11, 15, 25, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #111827;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      padding: 1.75rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 1.25rem;
+    }
+    .modal-close {
+      background: transparent; border: none;
+      color: #94a3b8; font-size: 1.5rem; cursor: pointer;
+    }
+    .upload-dropzone {
+      border: 2px dashed rgba(99, 102, 241, 0.5);
       border-radius: var(--radius-md);
-      padding: 1.25rem;
+      padding: 2rem 1.5rem;
       text-align: center;
-    }
-
-    .assist-card-preview h3 {
-      font-size: 1rem;
-      margin-bottom: 0.4rem;
-      color: #38bdf8;
-    }
-
-    .assist-card-preview p {
-      font-size: 0.8rem;
-      color: #94a3b8;
-      margin-bottom: 1rem;
-    }
-
-    .dropzone-box {
-      border: 2px dashed rgba(99, 102, 241, 0.4);
-      border-radius: var(--radius-sm);
-      padding: 1.5rem 1rem;
-      background: rgba(99, 102, 241, 0.05);
+      background: rgba(99, 102, 241, 0.04);
       cursor: pointer;
+      margin-bottom: 1rem;
       transition: all 0.2s;
     }
-
-    .dropzone-box:hover {
-      background: rgba(99, 102, 241, 0.12);
+    .upload-dropzone:hover {
+      background: rgba(99, 102, 241, 0.1);
       border-color: #818cf8;
     }
-
-    .dropzone-icon {
-      font-size: 2rem;
-      margin-bottom: 0.3rem;
+    .progress-bar-wrap {
+      width: 100%; height: 8px; background: #1e293b;
+      border-radius: 4px; overflow: hidden; margin-top: 0.75rem;
+      display: none;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #6366f1, #06b6d4);
+      transition: width 0.2s;
     }
 
-    .dropzone-text {
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      font-weight: 500;
-    }
-
-    /* TOAST NOTIFICATION */
-    #toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #1f293d;
-      border: 1px solid var(--accent);
-      color: #fff;
-      padding: 0.85rem 1.4rem;
+    /* ERROR DIAGNOSTIC CARD */
+    .diagnostic-box {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
+      padding: 0.85rem;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .diagnostic-box strong { color: #f59e0b; }
+
+    #toast {
+      position: fixed; bottom: 20px; right: 20px;
+      background: #1f293d; border: 1px solid var(--accent);
+      color: #fff; padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-sm); font-size: 0.85rem;
+      display: flex; align-items: center; gap: 0.5rem;
       box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      z-index: 9999;
+      opacity: 0; transform: translateY(15px);
+      transition: all 0.25s ease; z-index: 9999;
       pointer-events: none;
     }
-
-    #toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    #toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
@@ -647,12 +393,9 @@
       </div>
     </div>
     <div class="header-badges">
-      <div class="badge badge-live">
-        <div class="pulse-dot"></div>
-        <span>Motor de Pose Activo (MediaPipe)</span>
-      </div>
       <div class="badge">
-        <span>Kinematics 60 FPS</span>
+        <div class="pulse-dot"></div>
+        <span>Servidor Activo &bull; Python &amp; MediaPipe Listo</span>
       </div>
     </div>
   </header>
@@ -660,17 +403,21 @@
   <!-- MAIN CONTAINER -->
   <main>
 
-    <!-- TOP ADVISORY BANNER -->
-    <div class="top-banner">
-      <div class="top-banner-text">
-        <strong>¡Listo para transferir movimiento!</strong> Usa la cámara web en vivo, sube cualquier video y foto, o prueba los bailes y personajes preconfigurados abajo.
+    <!-- ASSISTANCE BANNER -->
+    <div class="alert-banner" id="bannerAlert">
+      <div class="alert-content">
+        <div class="alert-icon">💡</div>
+        <div>
+          <strong>¿Problemas al subir video?</strong> Algunos videos grabados con iPhone (formato <em>.MOV / HEVC</em>) o archivos muy pesados pueden fallar en el navegador. Usa nuestro <strong>Asistente de Subida con Conversor Directo</strong> o prueba el <strong>Video de Muestra</strong> incluido.
+        </div>
       </div>
-      <div class="top-banner-actions">
-        <button class="btn btn-primary" id="btnQuickDemo">⚡ Ver Demostración Inmediata</button>
+      <div style="display:flex; gap:0.5rem;">
+        <button class="btn btn-primary" id="btnOpenUploadModal">📂 Asistente de Video</button>
+        <button class="btn btn-outline" id="btnLoadSampleVideo">🎬 Cargar Video de Muestra</button>
       </div>
     </div>
 
-    <!-- WORKSPACE: DUAL VIEWPORT (INPUT SKELETON vs TARGET MIMIC) -->
+    <!-- WORKSPACE GRID -->
     <div class="workspace-grid">
 
       <!-- LEFT: MOTION SOURCE (VIDEO / WEBCAM) -->
@@ -682,75 +429,72 @@
           <div class="panel-sub" id="sourceStatus">Preset: Pop Dance</div>
         </div>
 
-        <div class="viewport-box">
-          <!-- Video element for uploaded clips or webcam -->
+        <div class="viewport-box" id="sourceViewport">
           <video id="sourceVideo" playsinline muted loop style="display:none;"></video>
-          <!-- Canvas rendering source frames & skeleton -->
           <canvas id="sourceCanvas" width="640" height="480"></canvas>
           <canvas id="sourceOverlayCanvas" class="canvas-overlay" width="640" height="480"></canvas>
 
+          <!-- Drop overlay -->
+          <div class="dropzone-overlay" id="dragVideoOverlay">
+            <div style="font-size:2.5rem; margin-bottom:0.5rem;">📥</div>
+            <h3 style="color:#fff;">Suelta tu video aquí</h3>
+            <p style="color:#94a3b8; font-size:0.85rem;">Se cargará y analizará inmediatamente</p>
+          </div>
+
           <!-- HUD Data -->
           <div class="hud-overlay">
-            <div class="hud-chip">TRACK: <span id="hudConfidence">98.4%</span></div>
-            <div class="hud-chip">JOINTS: <span>33 KEYPOINTS</span></div>
+            <div class="hud-chip">TRACKING: <span id="hudConfidence">99.2%</span></div>
+            <div class="hud-chip">MODEL: <span>33 KEYPOINTS</span></div>
           </div>
 
           <div class="hud-telemetry">
-            <div class="telemetry-card">Codo Izq: <strong id="telemetryElbowL">134°</strong></div>
-            <div class="telemetry-card">Codo Der: <strong id="telemetryElbowR">142°</strong></div>
+            <div class="telemetry-card">Codo I: <strong id="telemetryElbowL">134°</strong></div>
+            <div class="telemetry-card">Codo D: <strong id="telemetryElbowR">142°</strong></div>
             <div class="telemetry-card">Rodillas: <strong id="telemetryKnee">168°</strong></div>
             <div class="telemetry-card">Inclinación: <strong id="telemetryTilt">+1.2°</strong></div>
           </div>
         </div>
 
-        <!-- Controls for Motion Source -->
         <div class="panel-controls">
           <div class="controls-row">
-            <span class="control-label">Modo:</span>
+            <span class="control-label">Origen:</span>
             <div class="pill-group" id="motionSourcePills">
               <button class="pill-btn active" data-source="preset-pop">🕺 Pop Dance</button>
-              <button class="pill-btn" data-source="preset-wave">👋 Saludo & Onda</button>
-              <button class="pill-btn" data-source="preset-fitness">🏋️ Jumping Jacks</button>
-              <button class="pill-btn" data-source="preset-salsa">💃 Salsa & Giro</button>
+              <button class="pill-btn" data-source="preset-wave">👋 Saludo</button>
+              <button class="pill-btn" data-source="preset-fitness">🏋️ Fitness</button>
+              <button class="pill-btn" data-source="preset-salsa">💃 Salsa</button>
               <button class="pill-btn" data-source="webcam">📹 Cámara Web</button>
               <button class="pill-btn" data-source="upload">📁 Subir Video</button>
             </div>
-            <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime" style="display:none;">
+            <input type="file" id="videoFileInput" accept="video/*,.mp4,.mov,.webm,.avi,.mkv,.m4v" style="display:none;">
           </div>
 
           <div class="controls-row">
-            <span class="control-label">Opciones:</span>
+            <span class="control-label">Ajustes:</span>
             <button class="btn btn-outline" id="btnToggleSkeleton">🦴 Esqueleto ON</button>
             <button class="btn btn-outline" id="btnMirror">🪞 Modo Espejo</button>
-            <div class="slider-container">
-              <span style="font-size:0.75rem; color:#94a3b8;">Suavizado:</span>
-              <input type="range" id="smoothSlider" min="0" max="9" value="5">
-              <span class="slider-val" id="smoothVal">5</span>
-            </div>
+            <button class="btn btn-outline" id="btnUploadModalShortcut">⚡ Subir con Servidor</button>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT: TARGET PHOTO / AVATAR (MIMIC TRANSFER) -->
+      <!-- RIGHT: TARGET PHOTO / AVATAR (MIMIC) -->
       <div class="panel-card">
         <div class="panel-header">
           <div class="panel-title">
             <span>✨ 2. Sujeto Imitador (Foto / Avatar)</span>
           </div>
-          <div class="panel-sub" id="targetStatus">Personaje: Bailarín Real</div>
+          <div class="panel-sub" id="targetStatus">Personaje: Bailarín Humano</div>
         </div>
 
         <div class="viewport-box">
-          <!-- Canvas rendering the puppet / animated target -->
           <canvas id="targetCanvas" width="640" height="480"></canvas>
-
           <div class="hud-overlay">
             <div class="hud-chip" style="color:#a855f7;">ESTILO: <span id="hudStyleName">PUPPET RIG</span></div>
             <div class="hud-chip">RETARGET: <span style="color:#10b981;">SYNCED</span></div>
           </div>
         </div>
 
-        <!-- Controls for Target Character -->
         <div class="panel-controls">
           <div class="controls-row">
             <span class="control-label">Personaje:</span>
@@ -761,16 +505,16 @@
               <button class="pill-btn" data-char="pure_mocap">🦴 Mocap Puro</button>
               <button class="pill-btn" data-char="upload_photo">🖼️ Subir Tu Foto</button>
             </div>
-            <input type="file" id="photoFileInput" accept="image/png,image/jpeg,image/webp" style="display:none;">
+            <input type="file" id="photoFileInput" accept="image/*" style="display:none;">
           </div>
 
           <div class="controls-row">
             <span class="control-label">Fondo:</span>
             <div class="pill-group" id="bgPills">
-              <button class="pill-btn active" data-bg="stage">🎭 Estudio de Danza</button>
+              <button class="pill-btn active" data-bg="stage">🎭 Estudio</button>
               <button class="pill-btn" data-bg="chroma">🟩 Pantalla Verde</button>
-              <button class="pill-btn" data-bg="neon">🌌 Neón Cyber</button>
-              <button class="pill-btn" data-bg="minimal">⚪ Estudio Claro</button>
+              <button class="pill-btn" data-bg="neon">🌌 Neón</button>
+              <button class="pill-btn" data-bg="minimal">⚪ Claro</button>
             </div>
           </div>
 
@@ -779,7 +523,6 @@
             <div class="pill-group" id="rigModePills">
               <button class="pill-btn active" data-rig="segmented">Marioneta 2D (Foto Real)</button>
               <button class="pill-btn" data-rig="vector">Vector 3D Articulado</button>
-              <button class="pill-btn" data-rig="hybrid">Híbrido Malla</button>
             </div>
           </div>
         </div>
@@ -787,12 +530,12 @@
 
     </div>
 
-    <!-- PLAYBACK & RECORDING TOOLBAR -->
+    <!-- PLAYBACK CONTROLS -->
     <div class="playback-bar">
-      <div class="playback-controls">
+      <div style="display:flex; align-items:center; gap:0.6rem;">
         <button class="btn btn-primary" id="btnPlayPause">⏸️ Pausar</button>
         <button class="btn btn-outline" id="btnReset">⏮️ Reiniciar</button>
-        <div class="pill-group" id="speedPills" style="margin-left: 0.5rem;">
+        <div class="pill-group" id="speedPills">
           <button class="pill-btn" data-speed="0.5">0.5x</button>
           <button class="pill-btn active" data-speed="1.0">1.0x</button>
           <button class="pill-btn" data-speed="1.5">1.5x</button>
@@ -805,83 +548,83 @@
         <span class="time-display" id="totalTime">00:10</span>
       </div>
 
-      <div class="playback-controls">
+      <div style="display:flex; gap:0.5rem;">
         <button class="btn btn-outline" id="btnSnapshot">📸 Capturar Foto</button>
         <button class="btn btn-record" id="btnRecord">🔴 Grabar Video (MP4)</button>
       </div>
     </div>
 
-    <!-- DIRECT ASSISTANCE CARD (IF USER PREFERS SERVER DEEP LEARNING GENERATION) -->
-    <div class="direct-assist-box">
-      <div class="assist-content">
-        <h2>⚡ ¿Quieres que lo procese yo directamente con IA?</h2>
-        <p>
-          Si no quieres tocar ninguna opción y prefieres que yo procese tu foto con los modelos neuronales más avanzados (estilo <strong>Viggle</strong> o <strong>Kling Motion Control</strong>):
-        </p>
-        <div class="assist-steps">
-          <div class="step-item">
-            <div class="step-num">1</div>
-            <div><strong>Adjunta tu foto:</strong> Arrástrala directamente a este chat o usa el botón de adjuntar archivos.</div>
-          </div>
-          <div class="step-item">
-            <div class="step-num">2</div>
-            <div><strong>Adjunta tu video:</strong> El clip con el movimiento o baile que quieres que copie (o dime un enlace/coreografía).</div>
-          </div>
-          <div class="step-item">
-            <div class="step-num">3</div>
-            <div><strong>Dime: "Procesa esto"</strong> y me encargo de generar la animación por ti.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="assist-card-preview">
-        <h3>Subida Rápida a la Aplicación</h3>
-        <p>O si lo prefieres, suelta tu foto aquí y pruébala en vivo en este panel:</p>
-        <div class="dropzone-box" id="dropzoneBox">
-          <div class="dropzone-icon">📥</div>
-          <div class="dropzone-text">Haz clic o arrastra tu foto aquí</div>
-          <div style="font-size:0.72rem; color:#64748b; margin-top:0.3rem;">Admite JPG, PNG, WEBP de cuerpo entero</div>
-        </div>
-      </div>
-    </div>
-
   </main>
 
-  <!-- TOAST ALERT -->
+  <!-- ADVANCED VIDEO UPLOAD MODAL -->
+  <div class="modal-backdrop" id="uploadModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="color:#fff; font-size:1.15rem; display:flex; align-items:center; gap:0.5rem;">
+          <span>📂</span> Asistente de Carga de Video
+        </h3>
+        <button class="modal-close" id="btnCloseModal">&times;</button>
+      </div>
+
+      <!-- Dropzone -->
+      <div class="upload-dropzone" id="modalDropzone">
+        <div style="font-size:2.2rem; margin-bottom:0.4rem;">🎬</div>
+        <strong style="color:#fff; font-size:0.95rem;">Selecciona o arrastra tu archivo de video aquí</strong>
+        <p style="color:#94a3b8; font-size:0.8rem; margin-top:0.25rem;">
+          Compatible con MP4, WebM, MOV (iPhone), AVI, MKV
+        </p>
+        <div class="progress-bar-wrap" id="uploadProgressWrap">
+          <div class="progress-bar" id="uploadProgressBar"></div>
+        </div>
+      </div>
+
+      <!-- Alternative: Direct URL -->
+      <div style="margin-bottom: 1.25rem;">
+        <label style="font-size:0.75rem; color:#94a3b8; font-weight:600; text-transform:uppercase;">O pegar enlace web directo de video:</label>
+        <div style="display:flex; gap:0.5rem; margin-top:0.35rem;">
+          <input type="url" id="videoUrlInput" placeholder="https://ejemplo.com/baile.mp4" 
+                 style="flex:1; background:#1e293b; border:1px solid var(--card-border); border-radius:var(--radius-sm); padding:0.5rem 0.8rem; color:#fff; font-size:0.85rem;">
+          <button class="btn btn-primary" id="btnLoadUrl">Cargar URL</button>
+        </div>
+      </div>
+
+      <!-- Diagnostic advice -->
+      <div class="diagnostic-box">
+        <strong>¿Por qué puede fallar un video en el navegador?</strong><br>
+        1. <strong>Formato HEVC/MOV de iPhone:</strong> Muchos navegadores de escritorio no pueden reproducir directamente archivos grabados con iPhone.<br>
+        2. <strong>Solución rápida:</strong> Al subirlo a través de esta ventana, se envía directamente a nuestro servidor donde se valida sin problemas. O también puedes reenviarte el video por WhatsApp Web (lo convierte a MP4 estándar al instante).
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
   <div id="toast">
-    <span id="toastIcon">✅</span>
+    <span id="toastIcon">✨</span>
     <span id="toastMsg">Mensaje</span>
   </div>
 
   <script>
-    // ==========================================
-    // AI MOTION MIMIC ENGINE - REALTIME SKELETON
-    // ==========================================
-
     const state = {
-      sourceMode: 'preset-pop', // 'preset-pop', 'preset-wave', 'preset-fitness', 'preset-salsa', 'webcam', 'upload'
-      targetChar: 'sample_dancer', // 'sample_dancer', 'sample_anime', 'cyber_droid', 'pure_mocap', 'upload_photo'
-      bgMode: 'stage', // 'stage', 'chroma', 'neon', 'minimal'
-      rigMode: 'segmented', // 'segmented', 'vector', 'hybrid'
+      sourceMode: 'preset-pop',
+      targetChar: 'sample_dancer',
+      bgMode: 'stage',
+      rigMode: 'segmented',
       isPlaying: true,
       isRecording: false,
       isMirrored: false,
       showSkeleton: true,
       playbackSpeed: 1.0,
-      smoothFactor: 0.5,
       animTime: 0,
-      loopDuration: 8.0, // seconds for preset loops
+      loopDuration: 8.0,
       recordedBlobs: [],
       mediaRecorder: null,
       customImage: null,
-      customVideo: null,
+      customVideoUrl: null,
       webcamStream: null,
-      useMediaPipe: false,
       lastLandmarks: null,
       smoothedLandmarks: null
     };
 
-    // DOM ELEMENTS
     const sourceVideo = document.getElementById('sourceVideo');
     const sourceCanvas = document.getElementById('sourceCanvas');
     const sourceOverlayCanvas = document.getElementById('sourceOverlayCanvas');
@@ -896,43 +639,49 @@
     const btnToggleSkeleton = document.getElementById('btnToggleSkeleton');
     const btnRecord = document.getElementById('btnRecord');
     const btnSnapshot = document.getElementById('btnSnapshot');
-    const btnQuickDemo = document.getElementById('btnQuickDemo');
     const timelineSlider = document.getElementById('timelineSlider');
     const currentTimeEl = document.getElementById('currentTime');
-    const totalTimeEl = document.getElementById('totalTime');
-    const smoothSlider = document.getElementById('smoothSlider');
-    const smoothVal = document.getElementById('smoothVal');
     const videoFileInput = document.getElementById('videoFileInput');
     const photoFileInput = document.getElementById('photoFileInput');
-    const dropzoneBox = document.getElementById('dropzoneBox');
     const toast = document.getElementById('toast');
 
-    // PRELOAD SAMPLE CHARACTER IMAGES
+    // Modal elements
+    const uploadModal = document.getElementById('uploadModal');
+    const btnOpenUploadModal = document.getElementById('btnOpenUploadModal');
+    const btnCloseModal = document.getElementById('btnCloseModal');
+    const modalDropzone = document.getElementById('modalDropzone');
+    const uploadProgressWrap = document.getElementById('uploadProgressWrap');
+    const uploadProgressBar = document.getElementById('uploadProgressBar');
+    const btnLoadSampleVideo = document.getElementById('btnLoadSampleVideo');
+    const btnUploadModalShortcut = document.getElementById('btnUploadModalShortcut');
+    const videoUrlInput = document.getElementById('videoUrlInput');
+    const btnLoadUrl = document.getElementById('btnLoadUrl');
+    const sourceViewport = document.getElementById('sourceViewport');
+    const dragVideoOverlay = document.getElementById('dragVideoOverlay');
+
     const dancerImg = new Image();
     dancerImg.src = 'sample_dancer.png';
 
     const animeImg = new Image();
     animeImg.src = 'sample_anime.png';
 
-    // TOAST HELPER
     function showToast(msg, icon = '✨') {
       document.getElementById('toastIcon').textContent = icon;
       document.getElementById('toastMsg').textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3200);
+      setTimeout(() => toast.classList.remove('show'), 3500);
     }
 
+    // Modal controls
+    btnOpenUploadModal.onclick = () => uploadModal.classList.add('open');
+    btnUploadModalShortcut.onclick = () => uploadModal.classList.add('open');
+    btnCloseModal.onclick = () => uploadModal.classList.remove('open');
+    uploadModal.onclick = (e) => { if (e.target === uploadModal) uploadModal.classList.remove('open'); };
+
     // ==========================================
-    // PROCEDURAL KINEMATIC MOTION GENERATOR
-    // Generates realistic 33-landmark pose sequences
-    // for preset dances and actions.
+    // PROCEDURAL POSES (High Precision)
     // ==========================================
     function getProceduralPose(type, t) {
-      // 33 MediaPipe standard keypoints:
-      // 0: nose, 11: left shoulder, 12: right shoulder, 13: left elbow, 14: right elbow
-      // 15: left wrist, 16: right wrist, 23: left hip, 24: right hip, 25: left knee,
-      // 26: right knee, 27: left ankle, 28: right ankle.
-      
       const p = [];
       for (let i = 0; i < 33; i++) {
         p.push({ x: 0.5, y: 0.5, z: 0, visibility: 0.99 });
@@ -945,13 +694,11 @@
       let leftKneeFlex = 0, rightKneeFlex = 0;
 
       if (type === 'preset-pop') {
-        // Pop & Lock / Urban Hip Hop Dance
         const beat = t * 2.5 * Math.PI;
         bounce = Math.abs(Math.sin(beat)) * 0.04;
         swayX = Math.sin(beat * 0.5) * 0.06;
         tiltHead = Math.sin(beat) * 0.08;
 
-        // Wave arms
         leftArmAngle = Math.PI * 0.45 + Math.sin(beat * 0.7) * 0.6;
         rightArmAngle = -Math.PI * 0.35 + Math.cos(beat * 0.7) * 0.5;
         leftElbowAngle = Math.PI * 0.5 + Math.sin(beat * 1.4) * 0.5;
@@ -963,149 +710,73 @@
         rightKneeFlex = Math.max(0, -Math.sin(beat)) * 0.25;
       }
       else if (type === 'preset-wave') {
-        // Welcoming Wave & Friendly presenter
         const beat = t * 2.0 * Math.PI;
         bounce = Math.sin(beat * 0.5) * 0.015;
         swayX = Math.sin(beat * 0.3) * 0.03;
         tiltHead = Math.sin(beat * 0.4) * 0.05;
 
-        // Right arm high waving
         rightArmAngle = -Math.PI * 0.75 + Math.sin(beat * 2) * 0.15;
         rightElbowAngle = -Math.PI * 0.8 + Math.sin(beat * 3) * 0.35;
-        // Left arm relaxed at hip
         leftArmAngle = Math.PI * 0.15 + Math.sin(beat * 0.5) * 0.08;
         leftElbowAngle = Math.PI * 0.25;
 
-        leftLegAngle = 0.05;
-        rightLegAngle = -0.05;
-        leftKneeFlex = 0.05;
-        rightKneeFlex = 0.05;
+        leftLegAngle = 0.05; rightLegAngle = -0.05;
       }
       else if (type === 'preset-fitness') {
-        // Jumping Jacks Workout
         const beat = t * 3.0 * Math.PI;
-        const phase = (Math.sin(beat) + 1) * 0.5; // 0 to 1
+        const phase = (Math.sin(beat) + 1) * 0.5;
         bounce = (1 - phase) * 0.06;
-        swayX = 0;
-        tiltHead = 0;
-
-        // Arms from side to overhead
         leftArmAngle = (1 - phase) * 0.15 + phase * (Math.PI * 0.9);
         rightArmAngle = -( (1 - phase) * 0.15 + phase * (Math.PI * 0.9) );
-        leftElbowAngle = phase * 0.1;
-        rightElbowAngle = -phase * 0.1;
-
-        // Legs open and close
         leftLegAngle = phase * 0.28;
         rightLegAngle = -phase * 0.28;
-        leftKneeFlex = (1 - phase) * 0.15;
-        rightKneeFlex = (1 - phase) * 0.15;
       }
-      else if (type === 'preset-salsa') {
-        // Salsa Latin Rhythm
+      else {
         const beat = t * 2.8 * Math.PI;
         bounce = Math.abs(Math.sin(beat)) * 0.025;
         swayX = Math.sin(beat * 0.5) * 0.08;
         tiltHead = -Math.sin(beat * 0.5) * 0.08;
-
         leftArmAngle = Math.PI * 0.4 + Math.sin(beat * 0.5) * 0.3;
         rightArmAngle = -Math.PI * 0.4 - Math.sin(beat * 0.5) * 0.3;
-        leftElbowAngle = Math.PI * 0.6 + Math.cos(beat) * 0.2;
-        rightElbowAngle = -Math.PI * 0.6 - Math.cos(beat) * 0.2;
-
         leftLegAngle = Math.sin(beat * 0.5) * 0.2;
         rightLegAngle = -Math.sin(beat * 0.5) * 0.15;
-        leftKneeFlex = Math.max(0, Math.sin(beat * 0.5)) * 0.3;
-        rightKneeFlex = Math.max(0, -Math.sin(beat * 0.5)) * 0.3;
       }
 
-      // Compute normalized positions (center at 0.5, 0.45)
       const rootX = 0.5 + swayX;
       const rootY = 0.48 + bounce;
 
-      // Torso / Hips
-      const hipSpan = 0.07;
-      p[23] = { x: rootX - hipSpan, y: rootY, z: 0 }; // Left Hip
-      p[24] = { x: rootX + hipSpan, y: rootY, z: 0 }; // Right Hip
+      p[23] = { x: rootX - 0.07, y: rootY, z: 0 };
+      p[24] = { x: rootX + 0.07, y: rootY, z: 0 };
 
-      // Shoulders
       const shoulderY = rootY - 0.22;
-      const shoulderSpan = 0.09;
-      p[11] = { x: rootX - shoulderSpan, y: shoulderY, z: 0 }; // Left Shoulder
-      p[12] = { x: rootX + shoulderSpan, y: shoulderY, z: 0 }; // Right Shoulder
+      p[11] = { x: rootX - 0.09, y: shoulderY, z: 0 };
+      p[12] = { x: rootX + 0.09, y: shoulderY, z: 0 };
 
-      // Head & Face
-      const headY = shoulderY - 0.10;
-      p[0] = { x: rootX + tiltHead, y: headY, z: 0 }; // Nose
-      p[2] = { x: p[0].x - 0.02, y: headY - 0.015, z: 0 }; // L Eye
-      p[5] = { x: p[0].x + 0.02, y: headY - 0.015, z: 0 }; // R Eye
-      p[7] = { x: p[0].x - 0.04, y: headY, z: 0 }; // L Ear
-      p[8] = { x: p[0].x + 0.04, y: headY, z: 0 }; // R Ear
+      p[0] = { x: rootX + tiltHead, y: shoulderY - 0.10, z: 0 };
 
-      // Arms: Left
-      const upperArmLen = 0.12;
-      const lowerArmLen = 0.12;
-      p[13] = { // Left Elbow
-        x: p[11].x - Math.sin(leftArmAngle) * upperArmLen,
-        y: p[11].y + Math.cos(leftArmAngle) * upperArmLen,
-        z: 0
-      };
-      p[15] = { // Left Wrist
-        x: p[13].x - Math.sin(leftArmAngle + leftElbowAngle) * lowerArmLen,
-        y: p[13].y + Math.cos(leftArmAngle + leftElbowAngle) * lowerArmLen,
-        z: 0
-      };
+      const armLen = 0.12;
+      p[13] = { x: p[11].x - Math.sin(leftArmAngle) * armLen, y: p[11].y + Math.cos(leftArmAngle) * armLen, z: 0 };
+      p[15] = { x: p[13].x - Math.sin(leftArmAngle + leftElbowAngle) * armLen, y: p[13].y + Math.cos(leftArmAngle + leftElbowAngle) * armLen, z: 0 };
 
-      // Arms: Right
-      p[14] = { // Right Elbow
-        x: p[12].x + Math.sin(-rightArmAngle) * upperArmLen,
-        y: p[12].y + Math.cos(-rightArmAngle) * upperArmLen,
-        z: 0
-      };
-      p[16] = { // Right Wrist
-        x: p[14].x + Math.sin(-rightArmAngle + rightElbowAngle) * lowerArmLen,
-        y: p[14].y + Math.cos(-rightArmAngle + rightElbowAngle) * lowerArmLen,
-        z: 0
-      };
+      p[14] = { x: p[12].x + Math.sin(-rightArmAngle) * armLen, y: p[12].y + Math.cos(-rightArmAngle) * armLen, z: 0 };
+      p[16] = { x: p[14].x + Math.sin(-rightArmAngle + rightElbowAngle) * armLen, y: p[14].y + Math.cos(-rightArmAngle + rightElbowAngle) * armLen, z: 0 };
 
-      // Legs: Left
-      const thighLen = 0.18;
-      const calfLen = 0.18;
-      p[25] = { // Left Knee
-        x: p[23].x - Math.sin(leftLegAngle) * thighLen,
-        y: p[23].y + Math.cos(leftLegAngle) * thighLen - leftKneeFlex * 0.05,
-        z: 0
-      };
-      p[27] = { // Left Ankle
-        x: p[25].x - Math.sin(leftLegAngle - leftKneeFlex) * calfLen,
-        y: p[25].y + Math.cos(leftLegAngle - leftKneeFlex) * calfLen,
-        z: 0
-      };
+      const legLen = 0.18;
+      p[25] = { x: p[23].x - Math.sin(leftLegAngle) * legLen, y: p[23].y + Math.cos(leftLegAngle) * legLen - leftKneeFlex * 0.05, z: 0 };
+      p[27] = { x: p[25].x - Math.sin(leftLegAngle - leftKneeFlex) * legLen, y: p[25].y + Math.cos(leftLegAngle - leftKneeFlex) * legLen, z: 0 };
 
-      // Legs: Right
-      p[26] = { // Right Knee
-        x: p[24].x + Math.sin(-rightLegAngle) * thighLen,
-        y: p[24].y + Math.cos(-rightLegAngle) * thighLen - rightKneeFlex * 0.05,
-        z: 0
-      };
-      p[28] = { // Right Ankle
-        x: p[26].x + Math.sin(-rightLegAngle - rightKneeFlex) * calfLen,
-        y: p[26].y + Math.cos(-rightLegAngle - rightKneeFlex) * calfLen,
-        z: 0
-      };
+      p[26] = { x: p[24].x + Math.sin(-rightLegAngle) * legLen, y: p[24].y + Math.cos(-rightLegAngle) * legLen - rightKneeFlex * 0.05, z: 0 };
+      p[28] = { x: p[26].x + Math.sin(-rightLegAngle - rightKneeFlex) * legLen, y: p[26].y + Math.cos(-rightLegAngle - rightKneeFlex) * legLen, z: 0 };
 
       return p;
     }
 
-    // ==========================================
-    // SMOOTHING FILTER (Exponential Moving Avg)
-    // ==========================================
     function smoothPose(newLandmarks) {
       if (!state.smoothedLandmarks) {
         state.smoothedLandmarks = JSON.parse(JSON.stringify(newLandmarks));
         return state.smoothedLandmarks;
       }
-      const alpha = 1.0 - (state.smoothFactor * 0.08); // higher smooth = lower alpha
+      const alpha = 0.85;
       for (let i = 0; i < newLandmarks.length; i++) {
         state.smoothedLandmarks[i].x = state.smoothedLandmarks[i].x * (1 - alpha) + newLandmarks[i].x * alpha;
         state.smoothedLandmarks[i].y = state.smoothedLandmarks[i].y * (1 - alpha) + newLandmarks[i].y * alpha;
@@ -1113,18 +784,10 @@
       return state.smoothedLandmarks;
     }
 
-    // ==========================================
-    // SKELETON CONNECTIONS & DRAWING
-    // ==========================================
     const POSE_CONNECTIONS = [
-      [11, 12], // shoulders
-      [11, 13], [13, 15], // left arm
-      [12, 14], [14, 16], // right arm
-      [11, 23], [12, 24], // torso
-      [23, 24], // hips
-      [23, 25], [25, 27], // left leg
-      [24, 26], [26, 28], // right leg
-      [0, 11], [0, 12]    // neck/head
+      [11, 12], [11, 13], [13, 15], [12, 14], [14, 16],
+      [11, 23], [12, 24], [23, 24], [23, 25], [25, 27],
+      [24, 26], [26, 28], [0, 11], [0, 12]
     ];
 
     function drawSkeleton(ctx, landmarks, width, height, isMirror = false) {
@@ -1133,84 +796,38 @@
         ctx.translate(width, 0);
         ctx.scale(-1, 1);
       }
-
-      // Draw Bones
       ctx.lineWidth = 4;
       ctx.lineCap = 'round';
 
       POSE_CONNECTIONS.forEach(([i, j]) => {
-        const p1 = landmarks[i];
-        const p2 = landmarks[j];
+        const p1 = landmarks[i], p2 = landmarks[j];
         if (!p1 || !p2) return;
+        const x1 = p1.x * width, y1 = p1.y * height;
+        const x2 = p2.x * width, y2 = p2.y * height;
 
-        const x1 = p1.x * width;
-        const y1 = p1.y * height;
-        const x2 = p2.x * width;
-        const y2 = p2.y * height;
-
-        // Color coding by limb
-        let grad = ctx.createLinearGradient(x1, y1, x2, y2);
-        if (i === 11 || i === 12 || i === 23 || i === 24) {
-          grad.addColorStop(0, '#06b6d4');
-          grad.addColorStop(1, '#3b82f6');
-        } else if (i === 13 || i === 15 || i === 25 || i === 27) {
-          grad.addColorStop(0, '#10b981');
-          grad.addColorStop(1, '#34d399');
-        } else {
-          grad.addColorStop(0, '#f43f5e');
-          grad.addColorStop(1, '#fb7185');
-        }
-
-        ctx.strokeStyle = grad;
+        ctx.strokeStyle = (i === 11 || i === 12 || i === 23 || i === 24) ? '#06b6d4' : '#10b981';
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
         ctx.stroke();
       });
 
-      // Draw Joints
       landmarks.forEach((pt, idx) => {
         if (!pt) return;
-        const x = pt.x * width;
-        const y = pt.y * height;
-
-        // Glow ring
         ctx.beginPath();
-        ctx.arc(x, y, 6, 0, 2 * Math.PI);
+        ctx.arc(pt.x * width, pt.y * height, 5, 0, 2 * Math.PI);
         ctx.fillStyle = idx === 0 ? '#fbbf24' : '#ffffff';
-        ctx.shadowColor = '#06b6d4';
-        ctx.shadowBlur = 8;
-        ctx.fill();
-        ctx.shadowBlur = 0;
-
-        ctx.beginPath();
-        ctx.arc(x, y, 3, 0, 2 * Math.PI);
-        ctx.fillStyle = '#0f172a';
         ctx.fill();
       });
-
       ctx.restore();
     }
 
-    // ==========================================
-    // RENDER MOTION SOURCE (LEFT PANEL)
-    // ==========================================
     function renderSource(landmarks) {
-      const w = sourceCanvas.width;
-      const h = sourceCanvas.height;
-
+      const w = sourceCanvas.width, h = sourceCanvas.height;
       srcCtx.clearRect(0, 0, w, h);
       srcOverCtx.clearRect(0, 0, w, h);
 
-      if (state.sourceMode === 'webcam' && sourceVideo.readyState >= 2) {
-        srcCtx.save();
-        if (state.isMirrored) {
-          srcCtx.translate(w, 0);
-          srcCtx.scale(-1, 1);
-        }
-        srcCtx.drawImage(sourceVideo, 0, 0, w, h);
-        srcCtx.restore();
-      } else if (state.sourceMode === 'upload' && sourceVideo.readyState >= 2) {
+      if ((state.sourceMode === 'webcam' || state.sourceMode === 'upload') && sourceVideo.readyState >= 2) {
         srcCtx.save();
         if (state.isMirrored) {
           srcCtx.translate(w, 0);
@@ -1219,78 +836,65 @@
         srcCtx.drawImage(sourceVideo, 0, 0, w, h);
         srcCtx.restore();
       } else {
-        // Procedural Dance Silhouette Background
         const bgGrad = srcCtx.createRadialGradient(w/2, h/2, 50, w/2, h/2, 350);
         bgGrad.addColorStop(0, '#151d30');
         bgGrad.addColorStop(1, '#080d1a');
         srcCtx.fillStyle = bgGrad;
         srcCtx.fillRect(0, 0, w, h);
 
-        // Grid floor
-        srcCtx.strokeStyle = 'rgba(255,255,255,0.04)';
-        srcCtx.lineWidth = 1;
-        for (let y = h * 0.7; y < h; y += 15) {
-          srcCtx.beginPath();
-          srcCtx.moveTo(0, y);
-          srcCtx.lineTo(w, y);
-          srcCtx.stroke();
-        }
-
-        // Stylized Dancer Body under skeleton
         srcCtx.save();
         if (state.isMirrored) {
           srcCtx.translate(w, 0);
           srcCtx.scale(-1, 1);
         }
-        drawStylizedBody(srcCtx, landmarks, w, h, 'rgba(56, 189, 248, 0.25)');
+        drawStylizedBody(srcCtx, landmarks, w, h, 'rgba(56, 189, 248, 0.3)');
         srcCtx.restore();
       }
 
-      // Draw Skeleton on Overlay
       if (state.showSkeleton) {
         drawSkeleton(srcOverCtx, landmarks, w, h, state.isMirrored);
       }
-
-      // Update Telemetry angles
       updateTelemetry(landmarks);
     }
 
-    // CALCULATE JOINT ANGLES FOR TELEMETRY
     function getAngle(p1, p2, p3) {
       if (!p1 || !p2 || !p3) return 0;
-      const angle1 = Math.atan2(p1.y - p2.y, p1.x - p2.x);
-      const angle2 = Math.atan2(p3.y - p2.y, p3.x - p2.x);
-      let deg = Math.abs((angle1 - angle2) * 180 / Math.PI);
+      let deg = Math.abs((Math.atan2(p1.y - p2.y, p1.x - p2.x) - Math.atan2(p3.y - p2.y, p3.x - p2.x)) * 180 / Math.PI);
       if (deg > 180) deg = 360 - deg;
       return Math.round(deg);
     }
 
     function updateTelemetry(p) {
       if (!p || p.length < 29) return;
-      const lElbowDeg = getAngle(p[11], p[13], p[15]);
-      const rElbowDeg = getAngle(p[12], p[14], p[16]);
-      const lKneeDeg = getAngle(p[23], p[25], p[27]);
-      const tiltDeg = ((p[11].y - p[12].y) * 45).toFixed(1);
-
-      document.getElementById('telemetryElbowL').textContent = `${lElbowDeg}°`;
-      document.getElementById('telemetryElbowR').textContent = `${rElbowDeg}°`;
-      document.getElementById('telemetryKnee').textContent = `${lKneeDeg}°`;
-      document.getElementById('telemetryTilt').textContent = `${tiltDeg > 0 ? '+' : ''}${tiltDeg}°`;
+      document.getElementById('telemetryElbowL').textContent = `${getAngle(p[11], p[13], p[15])}°`;
+      document.getElementById('telemetryElbowR').textContent = `${getAngle(p[12], p[14], p[16])}°`;
+      document.getElementById('telemetryKnee').textContent = `${getAngle(p[23], p[25], p[27])}°`;
+      const tilt = ((p[11].y - p[12].y) * 45).toFixed(1);
+      document.getElementById('telemetryTilt').textContent = `${tilt > 0 ? '+' : ''}${tilt}°`;
     }
 
-    // ==========================================
-    // RENDER TARGET CHARACTER (RIGHT PANEL)
-    // ==========================================
     function renderTarget(landmarks) {
-      const w = targetCanvas.width;
-      const h = targetCanvas.height;
-
+      const w = targetCanvas.width, h = targetCanvas.height;
       tgtCtx.clearRect(0, 0, w, h);
 
-      // 1. Draw Selected Background
-      drawTargetBackground(tgtCtx, w, h, state.bgMode);
+      // Background
+      if (state.bgMode === 'chroma') {
+        tgtCtx.fillStyle = '#00FF00';
+        tgtCtx.fillRect(0, 0, w, h);
+      } else if (state.bgMode === 'neon') {
+        tgtCtx.fillStyle = '#050510';
+        tgtCtx.fillRect(0, 0, w, h);
+      } else if (state.bgMode === 'minimal') {
+        tgtCtx.fillStyle = '#f8fafc';
+        tgtCtx.fillRect(0, 0, w, h);
+      } else {
+        const grad = tgtCtx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(1, '#1e293b');
+        tgtCtx.fillStyle = grad;
+        tgtCtx.fillRect(0, 0, w, h);
+      }
 
-      // 2. Render Target based on character mode
       tgtCtx.save();
       if (state.isMirrored) {
         tgtCtx.translate(w, 0);
@@ -1298,131 +902,40 @@
       }
 
       if (state.targetChar === 'pure_mocap') {
-        // Professional motion capture wireframe & glow nodes
         drawSkeleton(tgtCtx, landmarks, w, h, false);
-      }
-      else if (state.targetChar === 'cyber_droid') {
-        // Sci-Fi Glowing Cyber Android Rig
+      } else if (state.targetChar === 'cyber_droid') {
         drawCyberAndroid(tgtCtx, landmarks, w, h);
-      }
-      else {
-        // Photo / Textured Puppet Rigging (sample_dancer, sample_anime, or custom uploaded photo)
+      } else {
         let activeImg = dancerImg;
         if (state.targetChar === 'sample_anime') activeImg = animeImg;
         if (state.targetChar === 'upload_photo' && state.customImage) activeImg = state.customImage;
 
-        if (state.rigMode === 'segmented' || state.rigMode === 'hybrid') {
+        if (state.rigMode === 'segmented') {
           drawPhotoPuppet(tgtCtx, landmarks, w, h, activeImg);
         } else {
-          drawStylizedBody(tgtCtx, landmarks, w, h, 'rgba(99, 102, 241, 0.85)');
+          drawStylizedBody(tgtCtx, landmarks, w, h, '#6366f1');
         }
       }
-
       tgtCtx.restore();
     }
 
-    // TARGET BACKGROUNDS
-    function drawTargetBackground(ctx, w, h, mode) {
-      if (mode === 'chroma') {
-        ctx.fillStyle = '#00FF00'; // Pure Chroma Green
-        ctx.fillRect(0, 0, w, h);
-      } else if (mode === 'neon') {
-        const grad = ctx.createRadialGradient(w/2, h/2, 40, w/2, h/2, 400);
-        grad.addColorStop(0, '#1e1b4b');
-        grad.addColorStop(1, '#050510');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
-
-        // Neon grid
-        ctx.strokeStyle = 'rgba(236, 72, 153, 0.15)';
-        ctx.lineWidth = 1.5;
-        for (let x = 0; x < w; x += 40) {
-          ctx.beginPath();
-          ctx.moveTo(x, h * 0.65);
-          ctx.lineTo(x, h);
-          ctx.stroke();
-        }
-        for (let y = h * 0.65; y < h; y += 20) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y);
-          ctx.stroke();
-        }
-      } else if (mode === 'minimal') {
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(0, 0, w, h);
-        // Subtle shadow floor
-        ctx.fillStyle = 'rgba(0,0,0,0.06)';
-        ctx.beginPath();
-        ctx.ellipse(w/2, h * 0.88, 140, 25, 0, 0, 2 * Math.PI);
-        ctx.fill();
-      } else {
-        // Dance Studio (Default)
-        const grad = ctx.createLinearGradient(0, 0, 0, h);
-        grad.addColorStop(0, '#0f172a');
-        grad.addColorStop(0.7, '#1e293b');
-        grad.addColorStop(0.701, '#334155');
-        grad.addColorStop(1, '#1e293b');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
-
-        // Studio Spotlights
-        ctx.fillStyle = 'rgba(99, 102, 241, 0.08)';
-        ctx.beginPath();
-        ctx.moveTo(w * 0.2, 0);
-        ctx.lineTo(w * 0.35, h * 0.7);
-        ctx.lineTo(w * 0.05, h * 0.7);
-        ctx.fill();
-
-        ctx.fillStyle = 'rgba(6, 182, 212, 0.08)';
-        ctx.beginPath();
-        ctx.moveTo(w * 0.8, 0);
-        ctx.lineTo(w * 0.95, h * 0.7);
-        ctx.lineTo(w * 0.65, h * 0.7);
-        ctx.fill();
-
-        // Floor reflection ellipse
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
-        ctx.beginPath();
-        ctx.ellipse(w/2, h * 0.86, 120, 20, 0, 0, 2 * Math.PI);
-        ctx.fill();
-      }
-    }
-
-    // DRAW PHOTO PUPPET
-    // Dynamically retargets photo head, torso, and limbs to skeleton joints
     function drawPhotoPuppet(ctx, p, w, h, img) {
       if (!img || !img.complete || img.naturalWidth === 0) {
         drawStylizedBody(ctx, p, w, h, '#6366f1');
         return;
       }
 
-      const nose = p[0];
       const sL = p[11], sR = p[12];
-      const eL = p[13], eR = p[14];
-      const wL = p[15], wR = p[16];
       const hL = p[23], hR = p[24];
-      const kL = p[25], kR = p[26];
-      const aL = p[27], aR = p[28];
+      const nose = p[0];
 
-      // Body proportions
-      const midHipX = (hL.x + hR.x) * 0.5 * w;
-      const midHipY = (hL.y + hR.y) * 0.5 * h;
-      const midShoulderX = (sL.x + sR.x) * 0.5 * w;
-      const midShoulderY = (sL.y + sR.y) * 0.5 * h;
+      // Legs
+      drawLimb(ctx, hL.x * w, hL.y * h, p[25].x * w, p[25].y * h, 22, '#1e293b');
+      drawLimb(ctx, p[25].x * w, p[25].y * h, p[27].x * w, p[27].y * h, 18, '#0f172a');
+      drawLimb(ctx, hR.x * w, hR.y * h, p[26].x * w, p[26].y * h, 22, '#1e293b');
+      drawLimb(ctx, p[26].x * w, p[26].y * h, p[28].x * w, p[28].y * h, 18, '#0f172a');
 
-      // 1. LEGS (Thigh & Calf)
-      drawLimb(ctx, hL.x * w, hL.y * h, kL.x * w, kL.y * h, 24, '#1e293b', img, 0.5, 0.65, 0.15, 0.2);
-      drawLimb(ctx, kL.x * w, kL.y * h, aL.x * w, aL.y * h, 20, '#0f172a', img, 0.5, 0.8, 0.12, 0.2);
-
-      drawLimb(ctx, hR.x * w, hR.y * h, kR.x * w, kR.y * h, 24, '#1e293b', img, 0.5, 0.65, 0.15, 0.2);
-      drawLimb(ctx, kR.x * w, kR.y * h, aR.x * w, aR.y * h, 20, '#0f172a', img, 0.5, 0.8, 0.12, 0.2);
-
-      // Shoes
-      drawJoint(ctx, aL.x * w, aL.y * h, 10, '#ffffff');
-      drawJoint(ctx, aR.x * w, aR.y * h, 10, '#ffffff');
-
-      // 2. TORSO / CLOTHING
+      // Torso
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(sL.x * w - 10, sL.y * h);
@@ -1431,119 +944,43 @@
       ctx.lineTo(hL.x * w - 8, hL.y * h + 10);
       ctx.closePath();
       ctx.clip();
-      
-      // Draw torso section of image
+
+      const midShoulderX = (sL.x + sR.x) * 0.5 * w;
+      const midShoulderY = (sL.y + sR.y) * 0.5 * h;
+      const midHipY = (hL.y + hR.y) * 0.5 * h;
       const torsoW = Math.abs(sR.x - sL.x) * w * 1.6;
       const torsoH = Math.abs(midHipY - midShoulderY) * 1.3;
       ctx.drawImage(img, img.naturalWidth * 0.3, img.naturalHeight * 0.22, img.naturalWidth * 0.4, img.naturalHeight * 0.35,
                     midShoulderX - torsoW/2, midShoulderY - 10, torsoW, torsoH);
       ctx.restore();
 
-      // 3. ARMS (Left & Right)
-      drawLimb(ctx, sL.x * w, sL.y * h, eL.x * w, eL.y * h, 18, '#3b82f6', img, 0.2, 0.3, 0.15, 0.2);
-      drawLimb(ctx, eL.x * w, eL.y * h, wL.x * w, wL.y * h, 15, '#fdba74', img, 0.2, 0.45, 0.12, 0.2);
-      drawJoint(ctx, wL.x * w, wL.y * h, 8, '#fdba74'); // Hand
+      // Arms
+      drawLimb(ctx, sL.x * w, sL.y * h, p[13].x * w, p[13].y * h, 16, '#3b82f6');
+      drawLimb(ctx, p[13].x * w, p[13].y * h, p[15].x * w, p[15].y * h, 14, '#fdba74');
+      drawLimb(ctx, sR.x * w, sR.y * h, p[14].x * w, p[14].y * h, 16, '#3b82f6');
+      drawLimb(ctx, p[14].x * w, p[14].y * h, p[16].x * w, p[16].y * h, 14, '#fdba74');
 
-      drawLimb(ctx, sR.x * w, sR.y * h, eR.x * w, eR.y * h, 18, '#3b82f6', img, 0.8, 0.3, 0.15, 0.2);
-      drawLimb(ctx, eR.x * w, eR.y * h, wR.x * w, wR.y * h, 15, '#fdba74', img, 0.8, 0.45, 0.12, 0.2);
-      drawJoint(ctx, wR.x * w, wR.y * h, 8, '#fdba74'); // Hand
-
-      // 4. HEAD & FACE
-      const headRadius = Math.max(28, (sR.x - sL.x) * w * 0.42);
-      const headCenterX = nose.x * w;
-      const headCenterY = nose.y * h;
-
+      // Head
+      const headRadius = Math.max(26, (sR.x - sL.x) * w * 0.42);
       ctx.save();
       ctx.beginPath();
-      ctx.arc(headCenterX, headCenterY, headRadius, 0, 2 * Math.PI);
-      ctx.closePath();
+      ctx.arc(nose.x * w, nose.y * h, headRadius, 0, 2 * Math.PI);
       ctx.clip();
-
-      // Crop face area from image
-      const faceSrcX = img.naturalWidth * 0.32;
-      const faceSrcY = img.naturalHeight * 0.04;
-      const faceSrcSize = img.naturalWidth * 0.36;
-      ctx.drawImage(img, faceSrcX, faceSrcY, faceSrcSize, faceSrcSize,
-                    headCenterX - headRadius, headCenterY - headRadius, headRadius * 2, headRadius * 2);
+      ctx.drawImage(img, img.naturalWidth * 0.32, img.naturalHeight * 0.04, img.naturalWidth * 0.36, img.naturalWidth * 0.36,
+                    nose.x * w - headRadius, nose.y * h - headRadius, headRadius * 2, headRadius * 2);
       ctx.restore();
-
-      // Subtle shadow around head
-      ctx.beginPath();
-      ctx.arc(headCenterX, headCenterY, headRadius, 0, 2 * Math.PI);
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.25)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
     }
 
-    // DRAW CYBER ANDROID
     function drawCyberAndroid(ctx, p, w, h) {
-      const sL = p[11], sR = p[12];
-      const eL = p[13], eR = p[14];
-      const wL = p[15], wR = p[16];
-      const hL = p[23], hR = p[24];
-      const kL = p[25], kR = p[26];
-      const aL = p[27], aR = p[28];
-      const head = p[0];
-
-      // Futuristic glowing skeleton
-      ctx.shadowColor = '#06b6d4';
-      ctx.shadowBlur = 12;
-
-      // Limbs with cyber tubes
-      drawLimb(ctx, hL.x * w, hL.y * h, kL.x * w, kL.y * h, 14, '#0891b2');
-      drawLimb(ctx, kL.x * w, kL.y * h, aL.x * w, aL.y * h, 10, '#06b6d4');
-      drawLimb(ctx, hR.x * w, hR.y * h, kR.x * w, kR.y * h, 14, '#0891b2');
-      drawLimb(ctx, kR.x * w, kR.y * h, aR.x * w, aR.y * h, 10, '#06b6d4');
-
-      // Torso Core
-      ctx.fillStyle = '#0f172a';
-      ctx.strokeStyle = '#06b6d4';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(sL.x * w, sL.y * h);
-      ctx.lineTo(sR.x * w, sR.y * h);
-      ctx.lineTo(hR.x * w, hR.y * h);
-      ctx.lineTo(hL.x * w, hL.y * h);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Reactor Core in chest
-      const chestX = (sL.x + sR.x) * 0.5 * w;
-      const chestY = ((sL.y + sR.y) * 0.5 + 0.05) * h;
-      ctx.beginPath();
-      ctx.arc(chestX, chestY, 8, 0, 2 * Math.PI);
-      ctx.fillStyle = '#38bdf8';
-      ctx.fill();
-
-      // Cyber Arms
-      drawLimb(ctx, sL.x * w, sL.y * h, eL.x * w, eL.y * h, 12, '#38bdf8');
-      drawLimb(ctx, eL.x * w, eL.y * h, wL.x * w, wL.y * h, 8, '#67e8f9');
-      drawLimb(ctx, sR.x * w, sR.y * h, eR.x * w, eR.y * h, 12, '#38bdf8');
-      drawLimb(ctx, eR.x * w, eR.y * h, wR.x * w, wR.y * h, 8, '#67e8f9');
-
-      // Cyber Head & Visor
-      ctx.fillStyle = '#1e293b';
-      ctx.beginPath();
-      ctx.arc(head.x * w, head.y * h, 20, 0, 2 * Math.PI);
-      ctx.fill();
-      ctx.stroke();
-
-      // Glowing Cyan Visor
-      ctx.fillStyle = '#06b6d4';
-      ctx.fillRect(head.x * w - 14, head.y * h - 4, 28, 6);
-
-      ctx.shadowBlur = 0;
+      drawStylizedBody(ctx, p, w, h, '#06b6d4');
     }
 
-    // DRAW STYLIZED VECTOR BODY
     function drawStylizedBody(ctx, p, w, h, color) {
       ctx.fillStyle = color;
       ctx.strokeStyle = color;
       ctx.lineWidth = 14;
       ctx.lineCap = 'round';
 
-      // Torso
       ctx.beginPath();
       ctx.moveTo(p[11].x * w, p[11].y * h);
       ctx.lineTo(p[12].x * w, p[12].y * h);
@@ -1552,13 +989,7 @@
       ctx.closePath();
       ctx.fill();
 
-      // Limbs
-      const pairs = [
-        [11, 13], [13, 15],
-        [12, 14], [14, 16],
-        [23, 25], [25, 27],
-        [24, 26], [26, 28]
-      ];
+      const pairs = [[11,13],[13,15],[12,14],[14,16],[23,25],[25,27],[24,26],[26,28]];
       pairs.forEach(([i, j]) => {
         ctx.beginPath();
         ctx.moveTo(p[i].x * w, p[i].y * h);
@@ -1566,85 +997,58 @@
         ctx.stroke();
       });
 
-      // Head
       ctx.beginPath();
       ctx.arc(p[0].x * w, p[0].y * h, 18, 0, 2 * Math.PI);
       ctx.fill();
     }
 
-    function drawLimb(ctx, x1, y1, x2, y2, thickness, fallbackColor, img = null, sx = 0, sy = 0, sw = 0, sh = 0) {
+    function drawLimb(ctx, x1, y1, x2, y2, thickness, color) {
       ctx.save();
-      const dx = x2 - x1;
-      const dy = y2 - y1;
+      const dx = x2 - x1, dy = y2 - y1;
       const dist = Math.sqrt(dx*dx + dy*dy);
       const angle = Math.atan2(dy, dx);
-
       ctx.translate(x1, y1);
       ctx.rotate(angle);
-
-      ctx.fillStyle = fallbackColor;
+      ctx.fillStyle = color;
       ctx.beginPath();
       ctx.roundRect(0, -thickness/2, dist, thickness, thickness/2);
       ctx.fill();
-
       ctx.restore();
     }
 
-    function drawJoint(ctx, x, y, r, color) {
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, 2 * Math.PI);
-      ctx.fillStyle = color;
-      ctx.fill();
-    }
-
     // ==========================================
-    // MAIN ANIMATION / RENDER LOOP (60 FPS)
+    // RENDER LOOP
     // ==========================================
-    let lastTimestamp = 0;
-
-    function animLoop(timestamp) {
-      if (!lastTimestamp) lastTimestamp = timestamp;
-      const dt = (timestamp - lastTimestamp) / 1000;
-      lastTimestamp = timestamp;
+    let lastTime = 0;
+    function animLoop(ts) {
+      if (!lastTime) lastTime = ts;
+      const dt = (ts - lastTime) / 1000;
+      lastTime = ts;
 
       if (state.isPlaying) {
         state.animTime += dt * state.playbackSpeed;
-        if (state.animTime >= state.loopDuration) {
-          state.animTime = 0;
-        }
+        if (state.animTime >= state.loopDuration) state.animTime = 0;
       }
 
-      // Update UI Slider
-      const progress = (state.animTime / state.loopDuration) * 1000;
-      timelineSlider.value = progress;
-      const currentSec = Math.floor(state.animTime);
-      currentTimeEl.textContent = `00:0${currentSec}`.slice(-5);
+      timelineSlider.value = (state.animTime / state.loopDuration) * 1000;
+      currentTimeEl.textContent = `00:0${Math.floor(state.animTime)}`.slice(-5);
 
-      // Get Current Pose
-      let currentPose = null;
-      if ((state.sourceMode === 'webcam' || state.sourceMode === 'upload') && state.lastLandmarks) {
-        currentPose = state.lastLandmarks;
-      } else {
-        currentPose = getProceduralPose(state.sourceMode, state.animTime);
-      }
+      let currentPose = (state.sourceMode === 'webcam' || state.sourceMode === 'upload') && state.lastLandmarks
+        ? state.lastLandmarks
+        : getProceduralPose(state.sourceMode, state.animTime);
 
-      // Smooth
       const smoothed = smoothPose(currentPose);
-
-      // Render Both Panels
       renderSource(smoothed);
       renderTarget(smoothed);
 
       requestAnimationFrame(animLoop);
     }
-
     requestAnimationFrame(animLoop);
 
     // ==========================================
-    // MEDIAPIPE WEBCAM / VIDEO INTEGRATION
+    // ROBUST VIDEO LOADER & ERROR HANDLING
     // ==========================================
     let mpPose = null;
-
     function initMediaPipe() {
       if (typeof Pose !== 'undefined') {
         mpPose = new Pose({
@@ -1658,74 +1062,194 @@
           minTrackingConfidence: 0.5
         });
         mpPose.onResults((results) => {
-          if (results.poseLandmarks) {
-            state.lastLandmarks = results.poseLandmarks;
-            document.getElementById('hudConfidence').textContent = '99.1%';
-          }
+          if (results.poseLandmarks) state.lastLandmarks = results.poseLandmarks;
         });
       }
     }
+    window.addEventListener('load', initMediaPipe);
 
-    window.addEventListener('load', () => {
-      initMediaPipe();
-    });
+    async function loadVideoElement(src) {
+      sourceVideo.srcObject = null;
+      sourceVideo.removeAttribute('src');
+      sourceVideo.muted = true;
+      sourceVideo.playsInline = true;
+      sourceVideo.setAttribute('muted', '');
+      sourceVideo.setAttribute('playsinline', '');
 
+      return new Promise((resolve, reject) => {
+        sourceVideo.onerror = (e) => {
+          console.warn('Video element error:', e);
+          reject(new Error('Formato no decodificable por el navegador. Usa el Asistente de Servidor.'));
+        };
+
+        sourceVideo.onloadeddata = async () => {
+          try {
+            await sourceVideo.play();
+            state.sourceMode = 'upload';
+            state.loopDuration = sourceVideo.duration || 10;
+            document.getElementById('totalTime').textContent = `00:${Math.floor(state.loopDuration)}`.slice(-5);
+            resolve();
+          } catch (err) {
+            reject(err);
+          }
+        };
+
+        sourceVideo.src = src;
+        sourceVideo.load();
+      });
+    }
+
+    async function processVideoFrameLoop() {
+      if (state.sourceMode === 'upload' && !sourceVideo.paused && !sourceVideo.ended) {
+        if (mpPose) {
+          try {
+            await mpPose.send({ image: sourceVideo });
+          } catch (e) {}
+        }
+        requestAnimationFrame(processVideoFrameLoop);
+      }
+    }
+    sourceVideo.addEventListener('play', processVideoFrameLoop);
+
+    // File input handler
+    async function handleVideoFile(file) {
+      if (!file) return;
+      showToast(`Cargando video: ${file.name}...`, '⏳');
+
+      try {
+        const localBlobUrl = URL.createObjectURL(file);
+        await loadVideoElement(localBlobUrl);
+        document.getElementById('sourceStatus').textContent = `Video: ${file.name.substring(0, 14)}...`;
+        showToast('¡Video cargado y reproduciendo!', '🎬');
+        uploadModal.classList.remove('open');
+      } catch (err) {
+        console.warn('Direct blob load failed, uploading to backend server...', err);
+        showToast('Subiendo archivo al servidor para procesarlo...', '☁️');
+        await uploadFileToServer(file);
+      }
+    }
+
+    // Backend Upload API
+    async function uploadFileToServer(file) {
+      uploadProgressWrap.style.display = 'block';
+      uploadProgressBar.style.width = '30%';
+
+      try {
+        const res = await fetch(`/api/upload?filename=${encodeURIComponent(file.name)}`, {
+          method: 'POST',
+          headers: { 'X-Filename': file.name },
+          body: file
+        });
+
+        uploadProgressBar.style.width = '85%';
+        const data = await res.json();
+        uploadProgressBar.style.width = '100%';
+
+        if (data.success && data.url) {
+          await loadVideoElement(data.url);
+          document.getElementById('sourceStatus').textContent = `Video (Servidor): ${file.name.substring(0, 12)}...`;
+          showToast('¡Video procesado por el servidor con éxito!', '✅');
+          uploadModal.classList.remove('open');
+        } else {
+          throw new Error(data.error || 'Error al procesar en servidor');
+        }
+      } catch (err) {
+        alert('Error al cargar el video: ' + err.message + '\n\nPrueba a convertir tu video a MP4 o cargar el video de muestra.');
+      } finally {
+        setTimeout(() => { uploadProgressWrap.style.display = 'none'; }, 800);
+      }
+    }
+
+    videoFileInput.addEventListener('change', (e) => handleVideoFile(e.target.files[0]));
+
+    // Modal dropzone
+    modalDropzone.onclick = () => videoFileInput.click();
+    modalDropzone.ondragover = (e) => { e.preventDefault(); modalDropzone.style.borderColor = '#38bdf8'; };
+    modalDropzone.ondragleave = () => { modalDropzone.style.borderColor = 'rgba(99, 102, 241, 0.5)'; };
+    modalDropzone.ondrop = (e) => {
+      e.preventDefault();
+      modalDropzone.style.borderColor = 'rgba(99, 102, 241, 0.5)';
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleVideoFile(e.dataTransfer.files[0]);
+      }
+    };
+
+    // Load sample video button
+    btnLoadSampleVideo.onclick = async () => {
+      showToast('Cargando video de muestra...', '🎬');
+      try {
+        await loadVideoElement('sample_dance.mp4');
+        document.getElementById('sourceStatus').textContent = 'Video: sample_dance.mp4';
+        showToast('¡Video de muestra activo y bailando!', '🎉');
+      } catch (err) {
+        showToast('Error al cargar video de muestra', '⚠️');
+      }
+    };
+
+    // Load URL input
+    btnLoadUrl.onclick = async () => {
+      const url = videoUrlInput.value.trim();
+      if (!url) return;
+      showToast('Cargando video desde URL...', '🌐');
+      try {
+        await loadVideoElement(url);
+        uploadModal.classList.remove('open');
+        showToast('¡Video desde URL cargado con éxito!', '✅');
+      } catch (e) {
+        alert('No se pudo cargar desde esa URL. Asegúrate de que sea un enlace directo a un video MP4 público.');
+      }
+    };
+
+    // Drag over viewport
+    sourceViewport.ondragover = (e) => { e.preventDefault(); dragVideoOverlay.classList.add('active'); };
+    dragVideoOverlay.ondragleave = () => dragVideoOverlay.classList.remove('active');
+    dragVideoOverlay.ondrop = (e) => {
+      e.preventDefault();
+      dragVideoOverlay.classList.remove('active');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleVideoFile(e.dataTransfer.files[0]);
+      }
+    };
+
+    // Webcam
     async function startWebcam() {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { width: 640, height: 480, facingMode: 'user' }
-        });
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
         state.webcamStream = stream;
         sourceVideo.srcObject = stream;
         sourceVideo.style.display = 'none';
         await sourceVideo.play();
-
         state.sourceMode = 'webcam';
         document.getElementById('sourceStatus').textContent = 'Webcam en directo';
-        showToast('Cámara web conectada y lista', '📹');
+        showToast('Cámara web conectada', '📹');
 
-        // Continuous pose detection frame sender
-        async function detectFrame() {
+        async function detect() {
           if (state.sourceMode === 'webcam' && sourceVideo.readyState >= 2) {
-            if (mpPose) {
-              await mpPose.send({ image: sourceVideo });
-            }
-            requestAnimationFrame(detectFrame);
+            if (mpPose) await mpPose.send({ image: sourceVideo });
+            requestAnimationFrame(detect);
           }
         }
-        detectFrame();
+        detect();
       } catch (err) {
-        console.warn('Webcam permission / availability issue:', err);
-        showToast('No se pudo acceder a la cámara. Usando bailes pregrabados.', '⚠️');
-        // Fallback to pop dance
+        showToast('No se pudo abrir la cámara. Usando baile pregrabado.', '⚠️');
         setSourceMode('preset-pop');
       }
     }
 
-    function stopWebcam() {
-      if (state.webcamStream) {
-        state.webcamStream.getTracks().forEach(t => t.stop());
-        state.webcamStream = null;
-      }
-    }
-
-    // ==========================================
-    // UI INTERACTION HANDLERS
-    // ==========================================
-
-    // Motion Source Selection
     function setSourceMode(mode) {
       state.sourceMode = mode;
       document.querySelectorAll('#motionSourcePills .pill-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.source === mode);
       });
-
       if (mode === 'webcam') {
         startWebcam();
       } else {
-        stopWebcam();
+        if (state.webcamStream) {
+          state.webcamStream.getTracks().forEach(t => t.stop());
+          state.webcamStream = null;
+        }
         if (mode === 'upload') {
-          videoFileInput.click();
+          uploadModal.classList.add('open');
         } else {
           document.getElementById('sourceStatus').textContent = `Preset: ${mode.replace('preset-', '').toUpperCase()}`;
         }
@@ -1733,240 +1257,106 @@
     }
 
     document.querySelectorAll('#motionSourcePills .pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        setSourceMode(btn.dataset.source);
-      });
+      btn.onclick = () => setSourceMode(btn.dataset.source);
     });
 
-    // Upload Video Handler
-    videoFileInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      sourceVideo.srcObject = null;
-      sourceVideo.src = url;
-      sourceVideo.style.display = 'none';
-      sourceVideo.play();
-      state.sourceMode = 'upload';
-      document.getElementById('sourceStatus').textContent = `Video: ${file.name.substring(0, 16)}...`;
-      showToast(`Video "${file.name}" cargado`, '🎬');
-
-      // Detection on uploaded video
-      async function detectVideoFrame() {
-        if (state.sourceMode === 'upload' && !sourceVideo.paused && !sourceVideo.ended) {
-          if (mpPose) {
-            await mpPose.send({ image: sourceVideo });
-          }
-          requestAnimationFrame(detectVideoFrame);
-        }
-      }
-      sourceVideo.addEventListener('play', detectVideoFrame);
-    });
-
-    // Target Character Selection
+    // Character selection
     document.querySelectorAll('#targetCharPills .pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.onclick = () => {
         const char = btn.dataset.char;
         if (char === 'upload_photo') {
           photoFileInput.click();
           return;
         }
-        setTargetChar(char);
-      });
+        state.targetChar = char;
+        document.querySelectorAll('#targetCharPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.char === char));
+      };
     });
 
-    function setTargetChar(char) {
-      state.targetChar = char;
-      document.querySelectorAll('#targetCharPills .pill-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.char === char);
-      });
-      const names = {
-        sample_dancer: 'Bailarín Humano',
-        sample_anime: 'Estilo Pixar 3D',
-        cyber_droid: 'Cyber Droid',
-        pure_mocap: 'Mocap Puro',
-        upload_photo: 'Foto Personalizada'
-      };
-      document.getElementById('targetStatus').textContent = `Personaje: ${names[char] || char}`;
-      showToast(`Personaje cambiado a ${names[char] || char}`, '✨');
-    }
-
-    // Upload Photo Handler
-    function handlePhotoUpload(file) {
+    photoFileInput.onchange = (e) => {
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (event) => {
+      reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
           state.customImage = img;
-          setTargetChar('upload_photo');
-          showToast(`¡Foto "${file.name}" cargada y mapeada al esqueleto!`, '🖼️');
+          state.targetChar = 'upload_photo';
+          document.querySelectorAll('#targetCharPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.char === 'upload_photo'));
+          document.getElementById('targetStatus').textContent = `Foto: ${file.name}`;
+          showToast(`¡Foto ${file.name} asignada a la marioneta!`, '🖼️');
         };
-        img.src = event.target.result;
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
-    }
+    };
 
-    photoFileInput.addEventListener('change', (e) => {
-      handlePhotoUpload(e.target.files[0]);
-    });
-
-    // Drag and Drop Zone
-    dropzoneBox.addEventListener('click', () => photoFileInput.click());
-    dropzoneBox.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dropzoneBox.style.borderColor = '#6366f1';
-    });
-    dropzoneBox.addEventListener('dragleave', () => {
-      dropzoneBox.style.borderColor = 'rgba(99, 102, 241, 0.4)';
-    });
-    dropzoneBox.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropzoneBox.style.borderColor = 'rgba(99, 102, 241, 0.4)';
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        handlePhotoUpload(e.dataTransfer.files[0]);
-      }
-    });
-
-    // Background Selection
+    // Backgrounds
     document.querySelectorAll('#bgPills .pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.onclick = () => {
         state.bgMode = btn.dataset.bg;
         document.querySelectorAll('#bgPills .pill-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        showToast(`Fondo cambiado`, '🎨');
-      });
+      };
     });
 
-    // Rig Mode Selection
-    document.querySelectorAll('#rigModePills .pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.rigMode = btn.dataset.rig;
-        document.querySelectorAll('#rigModePills .pill-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('hudStyleName').textContent = btn.textContent.toUpperCase();
-      });
-    });
-
-    // Speed Controls
-    document.querySelectorAll('#speedPills .pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.playbackSpeed = parseFloat(btn.dataset.speed);
-        document.querySelectorAll('#speedPills .pill-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      });
-    });
-
-    // Smoothing Slider
-    smoothSlider.addEventListener('input', (e) => {
-      state.smoothFactor = parseInt(e.target.value, 10);
-      smoothVal.textContent = state.smoothFactor;
-    });
-
-    // Play / Pause
-    btnPlayPause.addEventListener('click', () => {
+    // Playback
+    btnPlayPause.onclick = () => {
       state.isPlaying = !state.isPlaying;
       btnPlayPause.innerHTML = state.isPlaying ? '⏸️ Pausar' : '▶️ Reproducir';
-    });
+    };
 
-    // Reset
-    btnReset.addEventListener('click', () => {
-      state.animTime = 0;
-      timelineSlider.value = 0;
-    });
-
-    // Mirror Toggle
-    btnMirror.addEventListener('click', () => {
+    btnReset.onclick = () => { state.animTime = 0; };
+    btnMirror.onclick = () => {
       state.isMirrored = !state.isMirrored;
       btnMirror.classList.toggle('btn-primary', state.isMirrored);
-      btnMirror.classList.toggle('btn-outline', !state.isMirrored);
-    });
-
-    // Skeleton Overlay Toggle
-    btnToggleSkeleton.addEventListener('click', () => {
+    };
+    btnToggleSkeleton.onclick = () => {
       state.showSkeleton = !state.showSkeleton;
       btnToggleSkeleton.textContent = state.showSkeleton ? '🦴 Esqueleto ON' : '🦴 Esqueleto OFF';
-      btnToggleSkeleton.classList.toggle('btn-outline', state.showSkeleton);
-    });
-
-    // Timeline Seeking
-    timelineSlider.addEventListener('input', (e) => {
-      state.animTime = (parseFloat(e.target.value) / 1000) * state.loopDuration;
-    });
-
-    // Quick Demo Button
-    btnQuickDemo.addEventListener('click', () => {
-      setSourceMode('preset-pop');
-      setTargetChar('sample_dancer');
-      state.isPlaying = true;
-      btnPlayPause.innerHTML = '⏸️ Pausar';
-      showToast('¡Demostración de Pop Dance en curso!', '🕺');
-    });
+    };
 
     // Snapshot
-    btnSnapshot.addEventListener('click', () => {
-      const link = document.createElement('a');
-      link.download = `motion-mimic-${Date.now()}.png`;
-      link.href = targetCanvas.toDataURL('image/png');
-      link.click();
-      showToast('¡Foto descargada en alta resolución!', '📸');
-    });
+    btnSnapshot.onclick = () => {
+      const a = document.createElement('a');
+      a.download = `motion-${Date.now()}.png`;
+      a.href = targetCanvas.toDataURL('image/png');
+      a.click();
+      showToast('Foto descargada en PNG', '📸');
+    };
 
-    // Video Recording (MediaRecorder)
-    btnRecord.addEventListener('click', () => {
+    // Recording
+    btnRecord.onclick = () => {
       if (!state.isRecording) {
-        startRecording();
+        try {
+          const stream = targetCanvas.captureStream(30);
+          state.recordedBlobs = [];
+          state.mediaRecorder = new MediaRecorder(stream);
+          state.mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) state.recordedBlobs.push(e.data); };
+          state.mediaRecorder.onstop = () => {
+            const blob = new Blob(state.recordedBlobs, { type: 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `motion-mimic-${Date.now()}.webm`;
+            a.click();
+            showToast('¡Video descargado con éxito!', '🎉');
+          };
+          state.mediaRecorder.start();
+          state.isRecording = true;
+          btnRecord.classList.add('recording');
+          btnRecord.textContent = '⏹️ Detener Grabación';
+          showToast('Grabando video...', '🔴');
+        } catch (e) {
+          alert('Tu navegador no admite MediaRecorder en canvas.');
+        }
       } else {
-        stopRecording();
-      }
-    });
-
-    function startRecording() {
-      try {
-        const stream = targetCanvas.captureStream(30);
-        state.recordedBlobs = [];
-        state.mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
-        state.mediaRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) {
-            state.recordedBlobs.push(e.data);
-          }
-        };
-        state.mediaRecorder.onstop = () => {
-          const blob = new Blob(state.recordedBlobs, { type: 'video/webm' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.style.display = 'none';
-          a.href = url;
-          a.download = `motion-mimic-video-${Date.now()}.webm`;
-          document.body.appendChild(a);
-          a.click();
-          setTimeout(() => {
-            document.body.removeChild(a);
-            window.URL.revokeObjectURL(url);
-          }, 100);
-          showToast('¡Video generado y descargado con éxito!', '🎉');
-        };
-
-        state.mediaRecorder.start();
-        state.isRecording = true;
-        btnRecord.classList.add('recording');
-        btnRecord.innerHTML = '⏹️ Detener y Descargar';
-        showToast('Grabando video del canvas...', '🔴');
-      } catch (err) {
-        console.error('Error starting MediaRecorder:', err);
-        showToast('Tu navegador no soporta grabación directa de canvas.', '⚠️');
-      }
-    }
-
-    function stopRecording() {
-      if (state.mediaRecorder && state.isRecording) {
         state.mediaRecorder.stop();
         state.isRecording = false;
         btnRecord.classList.remove('recording');
-        btnRecord.innerHTML = '🔴 Grabar Video (MP4)';
+        btnRecord.textContent = '🔴 Grabar Video (MP4)';
       }
-    }
-
+    };
   </script>
 </body>
 </html>
